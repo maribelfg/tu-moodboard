@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi 2027 · Moodboard</title>
+<style>
+  :root { --fondo: #F7F5F1; --tinta: #1A1714; --suave: #6B6560; --raya: #E2DCD3; --boton: #1A1714; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  h1 { font: 700 clamp(30px, 6vw, 44px)/1.1 Georgia, serif; margin: 40px 0 8px; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .panel { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .caja { background: white; border: 1px solid var(--raya); border-radius: 6px; padding: 20px; }
+  .caja h2 { font: 700 18px/1.3 Georgia, serif; margin: 0 0 10px; }
+  .nota { color: var(--suave); font-size: 14px; margin: 8px 0 0; }
+  .miniaturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+  .miniaturas button { padding: 0; border: 0; background: none; aspect-ratio: 1; cursor: pointer; position: relative; }
+  .miniaturas canvas { width: 100%; height: 100%; border-radius: 4px; display: block; }
+  .formatos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  button { font: 600 14px/1 system-ui, sans-serif; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--boton); background: white; color: var(--tinta); cursor: pointer; }
+  button[aria-pressed="true"], button.principal { background: var(--boton); color: white; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2B4C7E; outline-offset: 2px; }
+  #vista { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border: 1px solid var(--raya); background: white; display: block; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  footer { border-top: 1px solid var(--raya); margin-top: 40px; padding-top: 16px; padding-bottom: 40px; font-size: 13px; color: var(--suave); }
+  footer a { color: inherit; }
+  #impresion { display: none; }
+  @media (max-width: 720px) { .panel { grid-template-columns: 1fr; } }
+  @media print {
+    body > *:not(#impresion) { display: none !important; }
+    #impresion { display: block; }
+    #impresion img { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo"></h1>
+  <p class="sub">Tu moodboard, en fondo de pantalla para el móvil y el ordenador, para imprimir y como etiqueta para la mesa.</p>
+  <div class="panel">
+    <div>
+      <section class="caja">
+        <h2>Tus fotos</h2>
+        <input type="file" id="fotos" accept="image/*" multiple aria-describedby="nota-fotos">
+        <p class="nota" id="nota-fotos">Hasta tres. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo. Toca una para quitarla.</p>
+        <div class="miniaturas" id="miniaturas"></div>
+      </section>
+    </div>
+    <section class="caja">
+      <div class="formatos" role="group" aria-label="Formato">
+        <button type="button" data-formato="movil" aria-pressed="true">Móvil</button>
+        <button type="button" data-formato="escritorio" aria-pressed="false">Escritorio</button>
+        <button type="button" data-formato="a4" aria-pressed="false">Para imprimir (A4)</button>
+        <button type="button" data-formato="etiqueta" aria-pressed="false">Etiqueta para la mesa</button>
+      </div>
+      <canvas id="vista" aria-label="Vista previa del moodboard"></canvas>
+      <div class="acciones">
+        <button type="button" class="principal" id="descargar">Descargar imagen</button>
+        <button type="button" id="imprimir">Imprimir</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Hecho con Tu moodboard · Cardan School · <a href="https://www.cardanschool.com/es">www.cardanschool.com</a></footer>
+<div id="impresion"></div>
+
+<script>
+// ---------------------------------------------------------------------------------------------------------
+// TU MOODBOARD: cambia lo de este bloque. El resto del archivo no hace falta tocarlo. Tus fotos no van aquí:
+// se eligen en la página y no salen de tu navegador.
+// Ejemplo con datos inventados.
+// ---------------------------------------------------------------------------------------------------------
+const MOODBOARD = {
+  titulo: 'Mi 2027',
+  palabra: 'Constancia', // la palabra de tu año
+  metas: [
+    'Correr una media maratón en abril',
+    'Leer un libro al mes',
+    'Lanzar mi primer producto antes del verano',
+  ],
+  colores: ['#2B4C7E', '#C4693A', '#5E7D5A', '#D9B44A'], // los de tus casillas sin foto
+  qr: { contenido: 'Haz mi revisión de la semana siguiendo github.com/CardanSchool/platon', rotulo: 'Escanéalo el viernes' },
+};
+// ---------------------------------------------------------------------------------------------------------
+
+// QR:inicio — Generador de códigos QR mínimo, sin dependencias: modo byte (UTF-8), corrección M, versiones 1 a 10
+// (hasta 213 bytes). Devuelve una matriz de booleanos (true = módulo oscuro). Sigue la norma ISO/IEC 18004.
+function qrMatriz(texto) {
+  const datos = [...new TextEncoder().encode(texto)];
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26]; // códigos de corrección por bloque, nivel M
+  const BLOQUES = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const brutos = (v) => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const capacidad = (v) => Math.floor(brutos(v) / 8) - ECC[v] * BLOQUES[v];
+  let v = 1;
+  while (v <= 10 && 4 + (v < 10 ? 8 : 16) + 8 * datos.length > capacidad(v) * 8) v++;
+  if (v > 10) throw new Error('Texto demasiado largo para el QR (máximo 213 bytes)');
+  const n = 17 + 4 * v;
+
+  // Bits de datos: modo byte, longitud, datos, terminador y relleno
+  const bits = [];
+  const poner = (valor, largo) => { for (let i = largo - 1; i >= 0; i--) bits.push((valor >>> i) & 1); };
+  poner(4, 4); poner(datos.length, v < 10 ? 8 : 16); for (const b of datos) poner(b, 8);
+  const cap = capacidad(v) * 8;
+  poner(0, Math.min(4, cap - bits.length));
+  poner(0, (8 - (bits.length % 8)) % 8);
+  for (let relleno = 0xEC; bits.length < cap; relleno ^= 0xEC ^ 0x11) poner(relleno, 8);
+  const palabras = [];
+  for (let i = 0; i < bits.length; i += 8) palabras.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+
+  // Reed-Solomon sobre GF(256)
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const divisor = (grado) => { const r = new Array(grado).fill(0); r[grado - 1] = 1; let raiz = 1; for (let i = 0; i < grado; i++) { for (let j = 0; j < r.length; j++) { r[j] = mul(r[j], raiz); if (j + 1 < r.length) r[j] ^= r[j + 1]; } raiz = mul(raiz, 2); } return r; };
+  const resto = (dat, div) => { const r = div.map(() => 0); for (const b of dat) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+
+  // Bloques y entrelazado
+  const total = Math.floor(brutos(v) / 8), nb = BLOQUES[v], ecc = ECC[v];
+  const cortos = nb - (total % nb), largoCorto = Math.floor(total / nb), div = divisor(ecc);
+  const bloques = [];
+  for (let i = 0, k = 0; i < nb; i++) {
+    const dat = palabras.slice(k, k + largoCorto - ecc + (i < cortos ? 0 : 1)); k += dat.length;
+    const e = resto(dat, div); if (i < cortos) dat.push(0); bloques.push(dat.concat(e));
+  }
+  const final = [];
+  for (let i = 0; i < bloques[0].length; i++) bloques.forEach((b, j) => { if (i !== largoCorto - ecc || j >= cortos) final.push(b[i]); });
+
+  // Patrones fijos
+  const m = Array.from({ length: n }, () => new Array(n).fill(false));
+  const fijo = Array.from({ length: n }, () => new Array(n).fill(false));
+  const fija = (x, y, oscuro) => { m[y][x] = oscuro; fijo[y][x] = true; };
+  for (let i = 0; i < n; i++) { fija(6, i, i % 2 === 0); fija(i, 6, i % 2 === 0); }
+  for (const [cx, cy] of [[3, 3], [n - 4, 3], [3, n - 4]]) {
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
+      if (x >= 0 && x < n && y >= 0 && y < n) fija(x, y, d !== 2 && d !== 4);
+    }
+  }
+  if (v >= 2) {
+    const na = Math.floor(v / 7) + 2, paso = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2;
+    const pos = [6]; for (let p = n - 7; pos.length < na; p -= paso) pos.splice(1, 0, p);
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) fija(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+  }
+  const formato = (mascara) => {
+    const dato = (0 << 3) | mascara; // nivel M = 00
+    let r = dato; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((dato << 10) | r) ^ 0x5412, bit = (i) => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) fija(8, i, bit(i));
+    fija(8, 7, bit(6)); fija(8, 8, bit(7)); fija(7, 8, bit(8));
+    for (let i = 9; i < 15; i++) fija(14 - i, 8, bit(i));
+    for (let i = 0; i < 8; i++) fija(n - 1 - i, 8, bit(i));
+    for (let i = 8; i < 15; i++) fija(8, n - 15 + i, bit(i));
+    fija(8, n - 8, true);
+  };
+  formato(0);
+  if (v >= 7) {
+    let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (v << 12) | r;
+    for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = n - 11 + (i % 3), c = Math.floor(i / 3); fija(a, c, bit); fija(c, a, bit); }
+  }
+
+  // Datos en zigzag
+  let i = 0;
+  for (let der = n - 1; der >= 1; der -= 2) {
+    if (der === 6) der = 5;
+    for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
+      const x = der - j, y = ((der + 1) & 2) === 0 ? n - 1 - vert : vert;
+      if (!fijo[y][x] && i < final.length * 8) { m[y][x] = ((final[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+    }
+  }
+
+  // Máscara: se prueban las ocho y se queda la de menor penalización (rachas, bloques 2×2 y equilibrio)
+  const MASCARAS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+    (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0];
+  const aplicar = (k) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fijo[y][x] && MASCARAS[k](x, y)) m[y][x] = !m[y][x]; };
+  const penalizacion = () => {
+    let p = 0, oscuros = 0;
+    for (let a = 0; a < n; a++) for (const fila of [true, false]) {
+      let racha = 1;
+      for (let b = 1; b < n; b++) {
+        const actual = fila ? m[a][b] : m[b][a], previo = fila ? m[a][b - 1] : m[b - 1][a];
+        if (actual === previo) { racha++; if (racha === 5) p += 3; else if (racha > 5) p++; } else racha = 1;
+      }
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if (m[y][x]) oscuros++;
+      if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) p += 3;
+    }
+    return p + Math.floor(Math.abs(oscuros * 20 - n * n * 10) / (n * n)) * 10;
+  };
+  let mejor = 0, minimo = Infinity;
+  for (let k = 0; k < 8; k++) { aplicar(k); formato(k); const p = penalizacion(); if (p < minimo) { minimo = p; mejor = k; } aplicar(k); }
+  aplicar(mejor); formato(mejor);
+  return m;
+}
+// QR:fin
+
+const $ = (id) => document.getElementById(id);
+const FORMATOS = { movil: [1080, 1920], escritorio: [1920, 1080], a4: [2480, 3508], etiqueta: [1200, 1800] };
+const CREDITO = 'Hecho con Tu moodboard · Cardan School · www.cardanschool.com';
+const fotos = []; // imágenes elegidas: solo en memoria
+let formato = 'movil';
+
+function partir(g, texto, ancho) {
+  const lineas = []; let linea = '';
+  for (const p of String(texto).split(/\s+/)) { const t = linea ? `${linea} ${p}` : p; if (linea && g.measureText(t).width > ancho) { lineas.push(linea); linea = p; } else linea = t; }
+  if (linea) lineas.push(linea); return lineas;
+}
+// Una foto (o un bloque de color) recortada para llenar su casilla sin deformarse.
+function casilla(g, i, x, y, w, h) {
+  const img = fotos[i];
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  if (img) {
+    const k = Math.max(w / img.width, h / img.height), iw = img.width * k, ih = img.height * k;
+    g.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+  } else {
+    g.fillStyle = MOODBOARD.colores[i % MOODBOARD.colores.length]; g.fillRect(x, y, w, h);
+    g.globalAlpha = 0.18; g.fillStyle = '#FFFFFF';
+    g.beginPath(); g.arc(x + w * 0.75, y + h * 0.3, Math.min(w, h) * 0.32, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+function qr(g, x, y, lado) {
+  const m = qrMatriz(MOODBOARD.qr.contenido), borde = 4, c = lado / (m.length + 2 * borde);
+  g.fillStyle = '#FFFFFF'; g.fillRect(x, y, lado, lado); g.fillStyle = '#1A1714';
+  for (let fy = 0; fy < m.length; fy++) for (let fx = 0; fx < m.length; fx++) if (m[fy][fx]) g.fillRect(x + (fx + borde) * c, y + (fy + borde) * c, Math.ceil(c), Math.ceil(c));
+}
+
+function dibujar(cv, f) {
+  const [W, H] = FORMATOS[f]; cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), u = Math.min(W, H) / 100; // unidad proporcional
+  g.fillStyle = '#F7F5F1'; g.fillRect(0, 0, W, H);
+  const M = 6 * u;
+
+  if (f === 'etiqueta') {
+    g.fillStyle = MOODBOARD.colores[0]; g.fillRect(0, 0, W, 14 * u);
+    g.fillStyle = '#FFFFFF'; g.font = `700 ${7 * u}px Georgia, serif`; g.fillText(MOODBOARD.palabra, M, 10 * u);
+    g.fillStyle = '#1A1714'; g.font = `700 ${6 * u}px Georgia, serif`;
+    let y = 28 * u; for (const l of partir(g, MOODBOARD.metas[0] || MOODBOARD.titulo, W - 2 * M).slice(0, 3)) { g.fillText(l, M, y); y += 7.5 * u; }
+    const lado = 60 * u; qr(g, (W - lado) / 2, H - lado - 26 * u, lado);
+    g.fillStyle = '#6B6560'; g.font = `400 ${3.4 * u}px system-ui, sans-serif`; g.textAlign = 'center';
+    g.fillText(MOODBOARD.qr.rotulo, W / 2, H - 19 * u);
+    g.font = `400 ${2.2 * u}px system-ui, sans-serif`; g.fillText(CREDITO, W / 2, H - 6 * u); g.textAlign = 'left';
+    return;
+  }
+
+  // Cabecera: título y palabra del año
+  g.fillStyle = '#6B6560'; g.font = `600 ${3 * u}px system-ui, sans-serif`; g.fillText(MOODBOARD.titulo.toLocaleUpperCase('es'), M, M + 3 * u);
+  g.fillStyle = '#1A1714'; g.font = `700 ${11 * u}px Georgia, serif`; g.fillText(MOODBOARD.palabra, M, M + 15 * u);
+
+  const vertical = H > W, top = M + 22 * u, hueco = 1.6 * u;
+  // Zona de fotos y zona de metas
+  const fotosAlto = vertical ? H * 0.52 : H - top - M, fotosAncho = vertical ? W - 2 * M : W * 0.58;
+  const cols = 3, filas = 2, cw = (fotosAncho - hueco * (cols - 1)) / cols, ch = (fotosAlto - hueco * (filas - 1)) / filas;
+  // Mosaico: una grande (2×2) y dos pequeñas
+  casilla(g, 0, M, top, cw * 2 + hueco, ch * 2 + hueco);
+  casilla(g, 1, M + (cw + hueco) * 2, top, cw, ch);
+  casilla(g, 2, M + (cw + hueco) * 2, top + ch + hueco, cw, ch);
+
+  const mx = vertical ? M : M + fotosAncho + 4 * u, my = vertical ? top + fotosAlto + 6 * u : top, mw = vertical ? W - 2 * M : W - mx - M;
+  g.fillStyle = '#6B6560'; g.font = `600 ${2.6 * u}px system-ui, sans-serif`; g.fillText('MIS METAS', mx, my);
+  let y = my + 7 * u;
+  MOODBOARD.metas.slice(0, 5).forEach((meta, i) => {
+    g.fillStyle = MOODBOARD.colores[i % MOODBOARD.colores.length]; g.fillRect(mx, y - 3.6 * u, 1.2 * u, 4.6 * u);
+    g.fillStyle = '#1A1714'; g.font = `400 ${4 * u}px system-ui, sans-serif`;
+    for (const l of partir(g, meta, mw - 4 * u).slice(0, 2)) { g.fillText(l, mx + 3.4 * u, y); y += 5.2 * u; }
+    y += 2.6 * u;
+  });
+
+  // QR, abajo a la derecha, y crédito
+  const lado = 16 * u; qr(g, W - M - lado, H - M - lado - 4 * u, lado);
+  g.fillStyle = '#6B6560'; g.font = `400 ${2.2 * u}px system-ui, sans-serif`; g.textAlign = 'right';
+  g.fillText(MOODBOARD.qr.rotulo, W - M - lado - 2 * u, H - M - 5 * u - lado / 2);
+  g.textAlign = 'left'; g.font = `400 ${1.8 * u}px system-ui, sans-serif`; g.fillText(CREDITO, M, H - M);
+}
+
+function pintar() { dibujar($('vista'), formato); }
+function miniaturas() {
+  $('miniaturas').replaceChildren(...fotos.map((img, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Quitar la foto ${i + 1}`);
+    const c = document.createElement('canvas'); c.width = 120; c.height = 120;
+    const g = c.getContext('2d'), k = Math.max(120 / img.width, 120 / img.height);
+    g.drawImage(img, (120 - img.width * k) / 2, (120 - img.height * k) / 2, img.width * k, img.height * k);
+    b.append(c); b.addEventListener('click', () => { fotos.splice(i, 1); miniaturas(); pintar(); });
+    return b;
+  }));
+}
+$('fotos').addEventListener('change', (e) => {
+  const archivos = [...e.target.files].filter((f) => f.type.startsWith('image/')).slice(0, 3 - fotos.length);
+  Promise.all(archivos.map((f) => new Promise((res) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null); img.src = URL.createObjectURL(f); })))
+    .then((imgs) => { for (const img of imgs) if (img) fotos.push(img); e.target.value = ''; miniaturas(); pintar(); });
+});
+for (const b of document.querySelectorAll('[data-formato]')) {
+  b.addEventListener('click', () => {
+    formato = b.dataset.formato;
+    for (const x of document.querySelectorAll('[data-formato]')) x.setAttribute('aria-pressed', String(x === b));
+    pintar();
+  });
+}
+const NOMBRES = { movil: 'fondo-movil', escritorio: 'fondo-escritorio', a4: 'moodboard-a4', etiqueta: 'etiqueta-mesa' };
+$('descargar').addEventListener('click', () => {
+  const cv = document.createElement('canvas'); dibujar(cv, formato);
+  cv.toBlob((blob) => { if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${NOMBRES[formato]}.png`; document.body.append(a); a.click(); a.remove(); }, 'image/png');
+});
+// Imprimir: A4 a página completa; la etiqueta, a 10 × 15 cm.
+$('imprimir').addEventListener('click', () => {
+  const f = formato === 'etiqueta' ? 'etiqueta' : 'a4', cv = document.createElement('canvas'); dibujar(cv, f);
+  const img = new Image(); img.src = cv.toDataURL('image/png'); img.alt = '';
+  img.style.width = f === 'etiqueta' ? '100mm' : '100%';
+  $('impresion').replaceChildren(img);
+  img.onload = () => window.print();
+});
+
+document.title = `${MOODBOARD.titulo} · Moodboard`;
+$('titulo').textContent = MOODBOARD.titulo;
+pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+// Los textos que ve alguien de fuera: la frase y el repo, la voz de la marca y lo que no se sube.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
+const REPO = 'https://github.com/CardanSchool/tu-moodboard';
+const FRASE = 'Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard';
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/moodboard.html'];
+const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, rd(...f.split('/'))]));
+
+function archivos(dir = root, rel = '') {
+  const ignorados = rd('.gitignore').split('\n').map((l) => l.trim().replace(/\/$/, '')).filter(Boolean);
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const r = rel ? `${rel}/${e.name}` : e.name;
+    if (e.name === '.git' || ignorados.includes(r) || ignorados.includes(e.name)) return [];
+    return e.isDirectory() ? archivos(path.join(dir, e.name), r) : [r];
+  });
+}
+
+test('la frase es la misma en el README y en AGENTS.md, y los repos son los de la escuela', () => {
+  assert.ok(rd('README.md').includes(FRASE)); assert.ok(rd('AGENTS.md').includes(`«${FRASE}»`));
+  const permitidos = [REPO, 'https://github.com/CardanSchool/platon', 'https://github.com/CardanSchool/tu-porfolio'];
+  for (const f of [...PUBLICOS, 'package.json']) for (const r of rd(...f.split('/')).match(/github\.com\/[\w.-]+\/[\w.-]+/g) || []) {
+    assert.ok(permitidos.includes(`https://${r.replace(/\.git$/, '')}`), `${f}: ${r}`);
+  }
+  assert.equal(JSON.parse(rd('package.json')).repository.url, `git+${REPO}.git`);
+});
+
+test('lo interno no se sube, la licencia es MIT y no hay código fuera de test/', () => {
+  assert.ok(rd('.gitignore').split('\n').map((l) => l.trim()).includes('CLAUDE.md'));
+  assert.equal(JSON.parse(rd('package.json')).license, 'MIT');
+  assert.match(rd('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Cardan School/);
+  assert.deepEqual(archivos().filter((f) => !f.startsWith('test/') && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), []);
+  const pkg = JSON.parse(rd('package.json'));
+  assert.equal(pkg.dependencies, undefined); assert.equal(pkg.devDependencies, undefined);
+});
+
+test('las instrucciones no tocan las fotos, no generan imágenes y leen la hoja sin repreguntar', () => {
+  const a = rd('AGENTS.md').replace(/\s+/g, ' ');
+  for (const t of ['Sus fotos no pasan por ti', 'no salen de su navegador', 'no generas ni buscas imágenes', 'las metas salen de ahí y no se las vuelves a preguntar',
+    'La hoja no se modifica', 'No pidas, subas ni guardes sus fotos', 'No generes ni busques imágenes', 'Una pregunta cada vez',
+    'algunos lectores de QR enseñan el texto pero no dejan copiarlo']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
+});
+
+const VETADAS = /(?<![\p{L}])(fácil(es|mente)?|facilísim[oa]s?|trucos?|hacks?|secretos?|democratiz\p{L}*|disruptiv[oa]s?|revolucionari[oa]s?|atelier|oficios?)(?![\p{L}])/giu;
+test('ningún texto público usa las palabras vetadas por la marca', () => {
+  for (const [f, txt] of Object.entries(publicos())) { const m = txt.match(VETADAS); assert.equal(m, null, `${f}: ${m && [...new Set(m)].join(', ')}`); }
+});
+
+const NO_SE_NOMBRAN = ['Y2FyZGFuIGhvdXNl', 'Zm91bmRpbmdwcm9kdWN0ZW5naW5lZXI='].map((b) => Buffer.from(b, 'base64').toString());
+test('se ve de quién es: Cardan School y su web, y ninguna otra marca ni dominio antiguo', () => {
+  assert.ok(rd('README.md').includes('www.cardanschool.com') && rd('README.md').includes('YOUR AI-NATIVE SCHOOL'));
+  for (const [f, txt] of Object.entries(publicos())) for (const n of NO_SE_NOMBRAN) assert.ok(!txt.toLowerCase().includes(n), `${f}: nombra algo que la marca no nombra`);
+});
