@@ -46,7 +46,7 @@ test('los datos estructurados: aplicación, código, organización y preguntas f
   assert.equal(de('SoftwareSourceCode').codeRepository, L.REPO);
   assert.equal(de('SoftwareSourceCode').version, JSON.parse(rd('package.json')).version);
   assert.equal(de('Organization').name, 'Cardan School');
-  assert.equal(de('Organization').url, L.WEB);
+  assert.equal(de('Organization').url, L.WEB_ES);
   assert.equal(de('WebApplication').publisher['@id'], de('Organization')['@id']);
   const qs = faq();
   assert.ok(qs.length >= 5 && qs.length <= 8, `hay ${qs.length} preguntas y son de 5 a 8`);
@@ -105,17 +105,20 @@ test(`el calendario de adviento: día ${DIA}; la línea del pie y la del último
   assert.ok(L.lineaAdviento(f('2026-12-04')).durante && !L.lineaAdviento(f('2027-01-15')).durante);
   const html = buildPage(), pie = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
   assert.ok(pie.indexOf('Hecho con Tu moodboard') < pie.indexOf('id="adviento"'), 'la línea va debajo del crédito');
-  assert.ok(pie.includes(`<a href="${L.ADVIENTO}">${L.ADVIENTO_DESPUES}</a>`), 'sin JavaScript queda el texto que no caduca');
+  assert.ok(pie.includes(`<a href="${L.conUtm(L.ADVIENTO, 'pagina').replace(/&/g, '&amp;')}">${L.ADVIENTO_DESPUES}</a>`), 'sin JavaScript queda el texto que no caduca');
   assert.equal(L.ADVIENTO, 'https://www.cardanschool.com/adviento');
   // El último mensaje del asistente, una vez, y fuera del archivo
   const a = rd('AGENTS.md'), plano = a.replace(/\s+/g, ' ');
-  assert.ok(plano.includes(`Hasta el 25 de diciembre de 2026: «Tu moodboard es el día ${DIA} del calendario de adviento de Cardan School: cada día, una herramienta nueva en www.cardanschool.com/adviento»`));
-  assert.ok(plano.includes('Desde el 26 de diciembre de 2026: «Tu moodboard forma parte del calendario de adviento 2026 de Cardan School: www.cardanschool.com/adviento»'));
+  const enlace = `[${L.ADVIENTO_VISIBLE}](${L.conUtm(L.ADVIENTO, 'asistente')})`;
+  assert.ok(plano.includes(`Hasta el 25 de diciembre de 2026: «Tu moodboard es el día ${DIA} del calendario de adviento de Cardan School: cada día, una herramienta nueva en ${enlace}»`));
+  assert.ok(plano.includes(`Desde el 26 de diciembre de 2026: «Tu moodboard forma parte del calendario de adviento 2026 de Cardan School: ${enlace}»`));
   assert.ok(plano.includes('nunca dentro del archivo, y una sola vez'));
-  assert.equal(a.match(/adviento/g).length, 4, 'la línea del calendario solo está en el último mensaje');
-  assert.ok(a.indexOf('adviento') > a.indexOf('Último mensaje, corto') && a.lastIndexOf('adviento') < a.indexOf('## 3. El contrato del archivo'), 'va al final de los pasos');
+  assert.equal(a.match(/calendario de adviento/g).length, 2, 'la línea del calendario solo está en el último mensaje');
+  assert.equal(a.split(enlace).length - 1, 2, 'con su enlace, una vez por fecha');
+  assert.ok(a.indexOf('calendario de adviento') > a.indexOf('Último mensaje, corto') && a.lastIndexOf(L.ADVIENTO_VISIBLE) < a.indexOf('## 3. El contrato del archivo'), 'va al final de los pasos');
   // El moodboard no la lleva: su único enlace sigue siendo el del pie
-  assert.ok(!rd('ejemplo', 'moodboard.html').includes('adviento'));
+  const ej = rd('ejemplo', 'moodboard.html');
+  assert.ok(!ej.includes('calendario de adviento') && !ej.includes(L.ADVIENTO_VISIBLE));
 });
 
 test('los enlaces cruzados: el calendario, Builder Recap y Platón, y ningún otro repo', () => {

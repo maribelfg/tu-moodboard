@@ -47,8 +47,9 @@ test('la página lleva la frase tal cual, con su botón de copiar, y el crédito
   for (const f of ['AGENTS.md', 'README.md']) assert.ok(rd(f).includes(L.FRASE), `${f} lleva la frase`);
   assert.ok(html.includes(`<code id="frase-empezar">${L.FRASE}</code>`) && html.includes('data-copiar="frase-empezar"'));
   const pie = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
-  const credito = `Hecho con Tu moodboard · Cardan School · <a href="${L.WEB}/es">www.cardanschool.com</a>`;
-  assert.ok(pie.includes(credito) && rd('ejemplo', 'moodboard.html').includes(credito), 'el crédito, igual que en el moodboard');
+  // El mismo crédito que en el moodboard; cada enlace dice de dónde viene la visita (test/utm.test.mjs).
+  const credito = (medio) => `Hecho con Tu moodboard · Cardan School · <a href="${L.conUtm(L.WEB_ES, medio).replace(/&/g, '&amp;')}">www.cardanschool.com</a>`;
+  assert.ok(pie.includes(credito('pagina')) && rd('ejemplo', 'moodboard.html').includes(credito('moodboard')), 'el crédito, igual que en el moodboard');
   assert.ok(html.includes('alt="Cardan School · Your AI-native school"'), 'el lockup de la escuela en la cabecera');
   assert.ok(html.includes(`<a href="${L.REPO}">`), 'enlaza el repo');
 });

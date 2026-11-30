@@ -10,6 +10,17 @@ const FRASE = 'Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodbo
 // Lo que se enlaza además de la escuela y del repo: el calendario de adviento del que esta herramienta es un día, y
 // las otras dos herramientas abiertas (Builder Recap, y Platón, cuya hoja de ruta puede leer el asistente).
 const ADVIENTO = `${WEB}/adviento`;
+// La web, en español: la dirección a secas acaba en la versión en inglés.
+const WEB_ES = `${WEB}/es`;
+// Los enlaces que se pulsan hacia la web de la escuela dicen de dónde vienen. `medio`: readme, pagina, asistente
+// (lo que escribe el asistente en su mensaje) o moodboard (el pie del moodboard.html de cada persona). Los
+// identificadores (canonical, og:url, datos estructurados) y llms.txt van sin nada.
+const UTM_ORIGEN = 'tu-moodboard', UTM_CAMPANA = 'adviento-2026', UTM_MEDIOS = ['readme', 'pagina', 'asistente', 'moodboard'];
+function conUtm(url, medio) {
+  if (!UTM_MEDIOS.includes(medio)) throw new Error(`Medio desconocido: ${medio}`);
+  const [base, ancla] = String(url).split('#');
+  return `${base}${base.includes('?') ? '&' : '?'}utm_source=${UTM_ORIGEN}&utm_medium=${medio}&utm_campaign=${UTM_CAMPANA}${ancla ? `#${ancla}` : ''}`;
+}
 const ADVIENTO_VISIBLE = 'www.cardanschool.com/adviento';
 const BUILDER_RECAP = 'https://github.com/CardanSchool/builder-recap';
 const PLATON = 'https://github.com/CardanSchool/platon';

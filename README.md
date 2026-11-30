@@ -1,6 +1,6 @@
 # Tu moodboard 2027 · Tus metas, a la vista todo el año
 
-**Una herramienta abierta de [Cardan School](https://www.cardanschool.com/es) · YOUR AI-NATIVE SCHOOL.**
+**Una herramienta abierta de [Cardan School](https://www.cardanschool.com/es?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026) · YOUR AI-NATIVE SCHOOL.**
 
 Haz con tu asistente de IA tu moodboard de 2027: tus metas, tu palabra del año y tus fotos, en **un solo archivo**
 que se abre con doble clic. De ahí salen cuatro imágenes: **fondo para el móvil**, **fondo para el ordenador**, una
@@ -98,13 +98,15 @@ npm test        # sin dependencias ni red; Node 18 o superior
 
 ## Licencia
 
-Código con licencia [MIT](LICENSE). Hecho por [Cardan School](https://www.cardanschool.com/es). Las tipografías de
-la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1
+Código con licencia [MIT](LICENSE). Hecho por
+[Cardan School](https://www.cardanschool.com/es?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026).
+Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1
 ([`licenses/`](licenses/)). Los logos de Cardan School no entran en la licencia.
 
 ## Más herramientas de Cardan School
 
 - [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para
   compartir.
-- [El calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): Tu moodboard 2027 es el
-  día 4. Cada día, una herramienta nueva en www.cardanschool.com/adviento.
+- [El calendario de adviento de Cardan School](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026):
+  Tu moodboard 2027 es el día 4. Cada día, una herramienta nueva en
+  [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026).
