@@ -96,6 +96,12 @@ npm test        # sin dependencias ni red; Node 18 o superior
   los enlaces a partir del ejemplo.
 - `test/`: los tests, incluido que los textos siguen la marca y que la página no carga nada de fuera.
 
+## Proponer una mejora
+
+Si al usarlo echas algo en falta, propón el cambio con un *pull request*. Si no lo has hecho nunca, pega en tu
+asistente «Quiero proponer una mejora a Tu moodboard» y te acompaña paso a paso. Qué se acepta, en
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Hecho por

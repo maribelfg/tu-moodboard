@@ -9,7 +9,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const REPO = 'https://github.com/CardanSchool/tu-moodboard';
 const FRASE = 'Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard';
-const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/moodboard.html', 'docs/llms.txt', 'docs/index.html',
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE','ejemplo/moodboard.html', 'docs/llms.txt', 'docs/index.html',
   'src/app/shell.html', 'src/app/pagina.js', 'src/og-image.mjs'];
 // De la página se mira el texto: las tipografías y los logos van dentro en base64 y no son palabras.
 const sinDatos = (txt) => txt.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, '');
