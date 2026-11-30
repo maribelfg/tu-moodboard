@@ -4,7 +4,8 @@ Si encuentras un fallo de seguridad, **no abras un issue público**. Usa «Repor
 Security de este repositorio: el informe nos llega solo a nosotros.
 
 Esta herramienta son instrucciones (`AGENTS.md`) que sigue el asistente de cada persona, y un moodboard de ejemplo.
-Lo que prometen, y que está escrito como tests:
+El código de `src/` solo monta la página de `docs/`, que no guarda ni envía nada. Lo que prometen, y que está escrito
+como tests:
 
 - El moodboard es un solo archivo que no carga nada de internet ni envía nada; el código QR lo genera el propio
   archivo.

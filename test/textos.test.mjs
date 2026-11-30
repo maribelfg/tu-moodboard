@@ -9,8 +9,11 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const REPO = 'https://github.com/CardanSchool/tu-moodboard';
 const FRASE = 'Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard';
-const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/moodboard.html'];
-const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, rd(...f.split('/'))]));
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/moodboard.html', 'docs/llms.txt', 'docs/index.html',
+  'src/app/shell.html', 'src/app/pagina.js', 'src/og-image.mjs'];
+// De la página se mira el texto: las tipografías y los logos van dentro en base64 y no son palabras.
+const sinDatos = (txt) => txt.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, '');
+const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, sinDatos(rd(...f.split('/')))]));
 
 function archivos(dir = root, rel = '') {
   const ignorados = rd('.gitignore').split('\n').map((l) => l.trim().replace(/\/$/, '')).filter(Boolean);
@@ -23,18 +26,22 @@ function archivos(dir = root, rel = '') {
 
 test('la frase es la misma en el README y en AGENTS.md, y los repos son los de la escuela', () => {
   assert.ok(rd('README.md').includes(FRASE)); assert.ok(rd('AGENTS.md').includes(`«${FRASE}»`));
-  const permitidos = [REPO, 'https://github.com/CardanSchool/platon', 'https://github.com/CardanSchool/tu-porfolio'];
+  // Solo repos que ya son públicos: el de Platón (su hoja de ruta) y Builder Recap («Más herramientas»).
+  const permitidos = [REPO, 'https://github.com/CardanSchool/platon', 'https://github.com/CardanSchool/builder-recap'];
   for (const f of [...PUBLICOS, 'package.json']) for (const r of rd(...f.split('/')).match(/github\.com\/[\w.-]+\/[\w.-]+/g) || []) {
     assert.ok(permitidos.includes(`https://${r.replace(/\.git$/, '')}`), `${f}: ${r}`);
   }
   assert.equal(JSON.parse(rd('package.json')).repository.url, `git+${REPO}.git`);
 });
 
-test('lo interno no se sube, la licencia es MIT y no hay código fuera de test/', () => {
+test('lo interno no se sube, la licencia es MIT y el único código es el que monta la página (src/) y los tests', () => {
   assert.ok(rd('.gitignore').split('\n').map((l) => l.trim()).includes('CLAUDE.md'));
   assert.equal(JSON.parse(rd('package.json')).license, 'MIT');
   assert.match(rd('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Cardan School/);
-  assert.deepEqual(archivos().filter((f) => !f.startsWith('test/') && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), []);
+  // Nada se ejecuta en el equipo de quien usa la herramienta: ni órdenes ni scripts fuera de src/ y test/.
+  assert.deepEqual(archivos().filter((f) => !/^(test|src)\//.test(f) && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), []);
+  assert.ok(!archivos().some((f) => f.startsWith('.github/workflows/')), 'los tests se pasan en local, no en GitHub');
+  assert.doesNotMatch(rd('AGENTS.md'), /\bnpm |\bnode |src\/|docs\//, 'las instrucciones no mandan ejecutar nada del repo');
   const pkg = JSON.parse(rd('package.json'));
   assert.equal(pkg.dependencies, undefined); assert.equal(pkg.devDependencies, undefined);
 });
