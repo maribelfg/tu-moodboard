@@ -6,12 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { logica as L } from '../src/build.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const html = rd('ejemplo', 'moodboard.html');
 const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
-const PIE = 'Hecho con Tu moodboard · Cardan School · <a href="https://www.cardanschool.com/es">www.cardanschool.com</a>';
+// El enlace del pie dice que la visita llega desde un moodboard (test/utm.test.mjs); en el HTML, con `&amp;`.
+const ENLACE_PIE = L.conUtm(L.WEB_ES, 'moodboard').replace(/&/g, '&amp;');
+const PIE = `Hecho con Tu moodboard · Cardan School · <a href="${ENLACE_PIE}">www.cardanschool.com</a>`;
 const datos = () => { const i = script.indexOf('const MOODBOARD = {'), j = script.indexOf('\n};', i) + 3; return new Function(`${script.slice(i, j)}\nreturn MOODBOARD;`)(); };
 
 test('un solo archivo que no carga nada ni envía nada', () => {
@@ -21,7 +24,7 @@ test('un solo archivo que no carga nada ni envía nada', () => {
   assert.doesNotMatch(css, /@import|url\(/i);
   assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon|FormData|localStorage|indexedDB|innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/, 'sin red, sin guardar y texto como texto');
   const urls = [...new Set(html.match(/https?:\/\/[^\s"'<>)`]+/g) || [])];
-  assert.deepEqual(urls, ['https://www.cardanschool.com/es'], 'el único enlace es el del pie');
+  assert.deepEqual(urls, [ENLACE_PIE], 'el único enlace es el del pie');
 });
 
 test('las fotos se eligen en la página y no van en el archivo', () => {

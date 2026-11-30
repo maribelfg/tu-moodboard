@@ -17,7 +17,7 @@ const dataSvg = (txt) => `data:image/svg+xml;base64,${Buffer.from(txt).toString(
 // La lógica, cargada igual que en la página: una sola fuente para Node y para el navegador.
 export const logica = new Function(`${rd('logica.js')}
   return { NOMBRE, REPO, PAGINA, EJEMPLO, WEB, FRASE, ADVIENTO, ADVIENTO_VISIBLE, ADVIENTO_DURANTE, ADVIENTO_DESPUES, BUILDER_RECAP,
-    PLATON, DIA, lineaAdviento };`)();
+    PLATON, DIA, lineaAdviento, WEB_ES, conUtm, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS };`)();
 const L = logica;
 
 // El moodboard de ejemplo: va en `docs/ejemplo.html` sin tocar. Sus tamaños salen de su propio código.
@@ -47,7 +47,7 @@ export const OG = { url: `${L.PAGINA}og.png`, ancho: 1200, alto: 630,
 const CALENDARIO = 'Calendario de adviento 2026 de Cardan School';
 const BUILDER_RECAP_QUE = 'Tu año construyendo con IA, en tarjetas para compartir.';
 const PLATON_QUE = 'Tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.';
-const ORG = { '@type': 'Organization', '@id': `${L.WEB}/#organizacion`, name: 'Cardan School', url: L.WEB, slogan: 'YOUR AI-NATIVE SCHOOL' };
+const ORG = { '@type': 'Organization', '@id': `${L.WEB}/#organizacion`, name: 'Cardan School', url: L.WEB_ES, slogan: 'YOUR AI-NATIVE SCHOOL' };
 
 export function jsonLd() {
   const pkg = JSON.parse(rdRaiz('package.json'));
@@ -113,7 +113,7 @@ Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 
 
 ## Quién lo hace
 
-- [Cardan School](${L.WEB}): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.
+- [Cardan School](${L.WEB_ES}): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.
 `;
 }
 
@@ -130,10 +130,11 @@ export function buildPage() {
     .replace('<!--JSONLD-->', () => `<script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`)
     .replace('<!--T_MOVIL-->', `${F.movil[0]} × ${F.movil[1]}`).replace('<!--T_ESCRITORIO-->', `${F.escritorio[0]} × ${F.escritorio[1]}`)
     .replace('<!--PREGUNTAS-->', () => preguntas)
-    .replace('<!--ADVIENTO-->', L.ADVIENTO).replace('<!--ADVIENTO_DESPUES-->', esc(L.ADVIENTO_DESPUES))
+    // Los enlaces que se pulsan hacia la web llevan de dónde vienen; canonical, og y datos estructurados, no.
+    .replace('<!--ADVIENTO-->', esc(L.conUtm(L.ADVIENTO, 'pagina'))).replace('<!--ADVIENTO_DESPUES-->', esc(L.ADVIENTO_DESPUES))
+    .replaceAll('<!--WEB_ES-->', esc(L.conUtm(L.WEB_ES, 'pagina')))
     .replaceAll('<!--PAGINA-->', L.PAGINA)
     .replaceAll('<!--EJEMPLO-->', L.EJEMPLO)
-    .replaceAll('<!--WEB-->', L.WEB)
     .replaceAll('<!--REPO-->', L.REPO)
     .replaceAll('<!--REPO_CORTO-->', L.REPO.replace('https://', ''))
     .replaceAll('<!--PLATON-->', L.PLATON)

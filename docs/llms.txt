@@ -69,4 +69,4 @@ Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 
 
 ## Quién lo hace
 
-- [Cardan School](https://www.cardanschool.com): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.
+- [Cardan School](https://www.cardanschool.com/es): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.
