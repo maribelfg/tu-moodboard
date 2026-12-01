@@ -34,12 +34,12 @@ test('conUtm añade las tres etiquetas, respeta lo que ya lleve la dirección y 
 test('en el README, en AGENTS.md y en SECURITY.md, cada enlace a la web lleva su etiqueta', () => {
   const medios = { 'README.md': ['readme'], 'AGENTS.md': ['asistente', 'moodboard'], 'SECURITY.md': ['readme'] };
   for (const [f, m] of Object.entries(medios)) for (const u of rd(f).match(WEB) || []) revisar(u, m, f);
-  assert.equal((rd('README.md').match(WEB) || []).length, 4, 'el README enlaza la web cuatro veces: cabecera, créditos y el calendario (su nombre y su dirección)');
+  assert.equal((rd('README.md').match(WEB) || []).length, 6, 'el README enlaza la web seis veces: cabecera, el temario (botón y pregunta frecuente), créditos y el calendario (su nombre y su dirección)');
   // Lo que escribe el asistente: la línea del último mensaje (medio «asistente») y el pie del moodboard (medio «moodboard»)
   const a = rd('AGENTS.md');
   assert.equal(a.split(`[${L.ADVIENTO_VISIBLE}](${L.conUtm(L.ADVIENTO, 'asistente')})`).length - 1, 2, 'la línea del último mensaje, con su enlace en las dos fechas');
   assert.equal(a.split(`\`${L.conUtm(L.WEB_ES, 'moodboard')}\``).length - 1, 1, 'el contrato dice a dónde enlaza el pie del moodboard');
-  assert.ok(a.replace(/\s+/g, ' ').includes('Escribe el enlace entero, con lo que lleva detrás de `?`'), 'y pide escribir el enlace entero');
+  assert.ok(a.replace(/\s+/g, ' ').includes('Escribe los enlaces enteros, con lo que llevan detrás de `?`'), 'y pide escribir los enlaces enteros');
 });
 
 test('en los Markdown, la dirección escrita sin https no se queda como enlace suelto: GitHub la enlazaría sin etiqueta', () => {
@@ -53,7 +53,8 @@ test('en los Markdown, la dirección escrita sin https no se queda como enlace s
 
 test('en la página, cada enlace que se pulsa hacia la web lleva utm_medium=pagina', () => {
   const html = buildPage(), enlaces = enlacesWeb(html);
-  assert.equal(enlaces.length, 4, 'cuatro enlaces a la web: dos en la cabecera, el crédito del pie y el calendario');
+  assert.equal(enlaces.length, 5, 'cinco enlaces a la web: dos en la cabecera, el temario, el crédito del pie y el calendario');
+  assert.equal(enlaces.filter((u) => u === L.conUtm(`${L.TEMARIO}#temario`, 'pagina')).length, 1, 'el botón del temario');
   for (const u of enlaces) revisar(u, ['pagina'], 'docs/index.html');
   assert.equal(enlaces.filter((u) => u === L.conUtm(L.WEB_ES, 'pagina')).length, 3);
   assert.equal(enlaces.filter((u) => u === L.conUtm(L.ADVIENTO, 'pagina')).length, 1);

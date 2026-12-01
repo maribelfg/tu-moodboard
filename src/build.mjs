@@ -17,7 +17,7 @@ const dataSvg = (txt) => `data:image/svg+xml;base64,${Buffer.from(txt).toString(
 // La lógica, cargada igual que en la página: una sola fuente para Node y para el navegador.
 export const logica = new Function(`${rd('logica.js')}
   return { NOMBRE, REPO, PAGINA, EJEMPLO, WEB, FRASE, ADVIENTO, ADVIENTO_VISIBLE, ADVIENTO_DURANTE, ADVIENTO_DESPUES, BUILDER_RECAP,
-    PLATON, DIA, lineaAdviento, WEB_ES, conUtm, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS };`)();
+    PLATON, DIA, lineaAdviento, WEB_ES, TEMARIO, conUtm, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS };`)();
 const L = logica;
 
 // El moodboard de ejemplo: va en `docs/ejemplo.html` sin tocar. Sus tamaños salen de su propio código.
@@ -47,7 +47,22 @@ export const OG = { url: `${L.PAGINA}og.png`, ancho: 1200, alto: 630,
 const CALENDARIO = 'Calendario de adviento 2026 de Cardan School';
 const BUILDER_RECAP_QUE = 'Tu año construyendo con IA, en tarjetas para compartir.';
 const PLATON_QUE = 'Tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.';
+// Los identificadores de la escuela, del Path y del calendario no llevan marca de origen: no son enlaces que se pulsen.
 const ORG = { '@type': 'Organization', '@id': `${L.WEB}/#organizacion`, name: 'Cardan School', url: L.WEB_ES, slogan: 'YOUR AI-NATIVE SCHOOL' };
+// El AI Product Engineer Path: a donde lleva la herramienta. El mismo `@id` en todas las herramientas de la escuela,
+// para que buscadores y asistentes vean un solo curso. Dentro, el curso que sigue a esta herramienta.
+export const PATH_ID = `${L.TEMARIO}#path`;
+const PATH = (org) => ({ '@type': 'Course', '@id': PATH_ID, name: 'AI Product Engineer Path', url: L.TEMARIO, inLanguage: 'es', provider: org,
+  description: 'Trabaja con agentes, define productos agénticos y llévalos a producción. 4 cursos, 2 libros y unas 100 horas.',
+  hasPart: [{ '@type': 'Course', name: 'Agentes en Local', provider: org,
+    description: 'Crear tus propios agentes en local con Claude Code: de cero a automatizar trabajo recurrente.' }] });
+// «Para ir más lejos» sale del README (una sola fuente): el párrafo y el texto del botón.
+export function masLejos() {
+  const s = seccion('Para ir más lejos').trim(), [parrafo] = s.split(/\n\s*\n/);
+  const boton = /^\[([^\]]+)\]\(([^)]+)\)$/m.exec(s);
+  if (!parrafo || !boton) throw new Error('El README ya no tiene «Para ir más lejos» como se esperaba');
+  return { parrafo: parrafo.replace(/\s+/g, ' '), boton: boton[1] };
+}
 
 export function jsonLd() {
   const pkg = JSON.parse(rdRaiz('package.json'));
@@ -56,10 +71,11 @@ export function jsonLd() {
     { '@type': 'WebApplication', name: L.NOMBRE, alternateName: 'Tu moodboard 2027', url: L.PAGINA, description: DESCRIPCION, image: OG.url, inLanguage: 'es',
       applicationCategory: 'DesignApplication', operatingSystem: 'Navegador web', browserRequirements: 'Un navegador actual. No necesita conexión.',
       isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: org, sameAs: [L.REPO],
-      isPartOf: { '@type': 'WebPage', name: CALENDARIO, url: L.ADVIENTO, publisher: org } },
+      mentions: { '@id': PATH_ID }, isPartOf: { '@type': 'WebPage', name: CALENDARIO, url: L.ADVIENTO, publisher: org } },
     { '@type': 'SoftwareSourceCode', name: L.NOMBRE, codeRepository: L.REPO, license: `${L.REPO}/blob/main/LICENSE`,
       version: pkg.version, programmingLanguage: 'JavaScript', keywords: pkg.keywords.join(', '), author: org, description: pkg.description },
     ORG,
+    PATH(org),
     { '@type': 'ItemList', name: 'Herramientas abiertas de Cardan School', itemListElement: [
       { '@type': 'ListItem', position: 1, name: L.NOMBRE, url: L.REPO },
       { '@type': 'ListItem', position: 2, name: 'Builder Recap', description: BUILDER_RECAP_QUE, url: L.BUILDER_RECAP },
@@ -77,6 +93,12 @@ export function llmsTxt() {
 > Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas, la palabra del año, cuatro colores y a dónde lleva el código QR, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa con un código QR. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
 
 Para pedírselo a un asistente basta con una frase: «${L.FRASE}».
+
+## Para ir más lejos: AI Product Engineer Path
+
+${plano(masLejos().parrafo)}
+
+- [Temario del AI Product Engineer Path](${L.TEMARIO}#temario): sus cursos y sus libros.
 
 ## Uso
 
@@ -130,6 +152,8 @@ export function buildPage() {
     .replace('<!--JSONLD-->', () => `<script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`)
     .replace('<!--T_MOVIL-->', `${F.movil[0]} × ${F.movil[1]}`).replace('<!--T_ESCRITORIO-->', `${F.escritorio[0]} × ${F.escritorio[1]}`)
     .replace('<!--PREGUNTAS-->', () => preguntas)
+    .replace('<!--MAS_LEJOS-->', () => { const m = masLejos();
+      return `    <p>${esc(m.parrafo).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')}</p>\n    <p><a class="boton" href="${esc(L.conUtm(`${L.TEMARIO}#temario`, 'pagina'))}">${esc(m.boton)}</a></p>`; })
     // Los enlaces que se pulsan hacia la web llevan de dónde vienen; canonical, og y datos estructurados, no.
     .replace('<!--ADVIENTO-->', esc(L.conUtm(L.ADVIENTO, 'pagina'))).replace('<!--ADVIENTO_DESPUES-->', esc(L.ADVIENTO_DESPUES))
     .replaceAll('<!--WEB_ES-->', esc(L.conUtm(L.WEB_ES, 'pagina')))
