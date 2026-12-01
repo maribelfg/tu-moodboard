@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPage, llmsTxt, jsonLd, faq, OG, TITULO, DESCRIPCION, logica as L } from '../src/build.mjs';
+import { buildPage, llmsTxt, jsonLd, faq, OG, TITULO, DESCRIPCION, PATH_ID, logica as L } from '../src/build.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
@@ -49,7 +49,7 @@ test('los datos estructurados: aplicación, código, organización y preguntas f
   assert.equal(de('Organization').url, L.WEB_ES);
   assert.equal(de('WebApplication').publisher['@id'], de('Organization')['@id']);
   const qs = faq();
-  assert.ok(qs.length >= 5 && qs.length <= 8, `hay ${qs.length} preguntas y son de 5 a 8`);
+  assert.ok(qs.length >= 5 && qs.length <= 9, `hay ${qs.length} preguntas y son de 5 a 9`);
   assert.deepEqual(de('FAQPage').mainEntity.map((q) => q.name), qs.map((q) => q.q));
   for (const { q, a } of qs) {
     assert.ok(/^¿.+\?$/.test(q) && a.length > 40 && !/\]\(|`|\*\*/.test(a), `respuesta en texto plano: ${q}`);
@@ -139,4 +139,30 @@ test('los enlaces cruzados: el calendario, Builder Recap y Platón, y ningún ot
     for (const u of txt.match(/[\w.]*cardanschool\.com\/adviento/g) || []) assert.equal(u, L.ADVIENTO_VISIBLE, `${nombre}: el calendario, con www`);
   }
   assert.ok(!rd('AGENTS.md').includes(L.BUILDER_RECAP), 'AGENTS.md no enlaza otras herramientas');
+});
+
+test('el temario del AI Product Engineer Path es el destino: llms.txt, datos estructurados, README, página y último mensaje', () => {
+  const llms = rd('docs', 'llms.txt'), readme = rd('README.md'), ld = jsonLd()['@graph'], html = buildPage(), a = rd('AGENTS.md');
+  assert.equal(L.TEMARIO, 'https://www.cardanschool.com/es/full-path-landing');
+  // llms.txt: el apartado va justo después de la frase, antes de «Uso», y enlaza el temario sin marca
+  const i = llms.indexOf('## Para ir más lejos: AI Product Engineer Path');
+  assert.ok(i > llms.indexOf(L.FRASE) && i < llms.indexOf('## Uso'), 'llms.txt: el Path, arriba');
+  assert.ok(llms.includes(`(${L.TEMARIO}#temario)`) && llms.includes('Agentes en Local'));
+  // Datos estructurados: el Path como Course, con el mismo @id en todas las herramientas, y la aplicación lo menciona
+  const path = ld.find((n) => n['@type'] === 'Course');
+  assert.equal(PATH_ID, 'https://www.cardanschool.com/es/full-path-landing#path');
+  assert.equal(path['@id'], PATH_ID);
+  assert.equal(path.name, 'AI Product Engineer Path');
+  assert.ok(path.provider['@id'] && path.description && path.hasPart.some((c) => c.name === 'Agentes en Local'));
+  assert.equal(ld.find((n) => n['@type'] === 'WebApplication').mentions['@id'], PATH_ID);
+  assert.ok(ld.find((n) => n['@type'] === 'WebApplication').isPartOf.url === L.ADVIENTO, 'el calendario se queda');
+  // README y página: «Para ir más lejos» antes de las preguntas, y una pregunta frecuente que lleva al Path
+  assert.ok(readme.indexOf('## Para ir más lejos') > 0 && readme.indexOf('## Para ir más lejos') < readme.indexOf('## Preguntas frecuentes'));
+  assert.ok(html.indexOf('id="mas-lejos"') > 0 && html.indexOf('id="mas-lejos"') < html.indexOf('id="preguntas"'));
+  assert.ok(html.includes(`<a class="boton" href="${L.conUtm(`${L.TEMARIO}#temario`, 'pagina').replace(/&/g, '&amp;')}">`), 'la página lleva el botón del temario');
+  assert.ok(faq().some((q) => /AI Product Engineer Path/.test(q.a) && /Agentes en Local/.test(q.a)), 'una pregunta frecuente lleva al Path');
+  // El último mensaje: el temario antes que el calendario, y la pregunta de la mejora antes de los dos
+  const fin = a.slice(a.indexOf('Y al final de ese mensaje, dos líneas'), a.indexOf('## 3. El contrato del archivo'));
+  assert.ok(fin.indexOf('full-path-landing') > 0 && fin.indexOf('full-path-landing') < fin.indexOf('calendario de adviento'), 'el temario va primero');
+  assert.ok(fin.includes(`(${L.conUtm(`${L.TEMARIO}#temario`, 'asistente')})`), 'con su marca de origen y su ancla');
 });

@@ -12,6 +12,8 @@ const FRASE = 'Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodbo
 const ADVIENTO = `${WEB}/adviento`;
 // La web, en español: la dirección a secas acaba en la versión en inglés.
 const WEB_ES = `${WEB}/es`;
+// El temario del AI Product Engineer Path: a donde lleva la herramienta (el curso que la sigue es Agentes en Local).
+const TEMARIO = `${WEB_ES}/full-path-landing`;
 // Los enlaces que se pulsan hacia la web de la escuela dicen de dónde vienen. `medio`: readme, pagina, asistente
 // (lo que escribe el asistente en su mensaje) o moodboard (el pie del moodboard.html de cada persona). Los
 // identificadores (canonical, og:url, datos estructurados) y llms.txt van sin nada.

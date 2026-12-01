@@ -12,12 +12,13 @@ const plano = (t) => t.replace(/^> ?/gm, '').replace(/\s+/g, ' ');
 const PREGUNTA = 'Tu moodboard es de código abierto. Si al usarlo has echado algo en falta, puedo ayudarte a proponer el cambio en GitHub: lo preparo contigo, te enseño exactamente qué se envía y no mando nada sin tu OK. Necesitas una cuenta de GitHub. ¿Quieres hacerlo o lo dejamos aquí?';
 const PEGADA = 'Quiero proponer una mejora a Tu moodboard';
 
-test('la pregunta va una vez, después de entregar el moodboard y antes de la línea del calendario', () => {
+test('la pregunta va una vez, después de entregar el moodboard y antes de las líneas del temario y del calendario', () => {
   const a = plano(rd('AGENTS.md'));
   assert.equal(a.split(PREGUNTA).length - 1, 1, 'la pregunta, tal cual y una sola vez');
   const pregunta = a.indexOf(PREGUNTA);
   assert.ok(a.indexOf('Último mensaje') < pregunta, 'después de entregar lo suyo');
-  assert.ok(pregunta < a.indexOf('Y una sola línea al final de ese mensaje'), 'antes de la línea del calendario');
+  assert.ok(pregunta < a.indexOf('Y al final de ese mensaje, dos líneas'), 'antes de las dos líneas');
+  assert.ok(pregunta < a.indexOf('Este moodboard lo ha hecho tu asistente.'), 'antes del texto del temario');
   assert.ok(pregunta < a.indexOf(`es el día ${L.DIA} del calendario de adviento`), 'antes del texto de la línea');
   for (const t of ['Si dice que no, no vuelvas a sacarlo.', 'Va solo en el final de su primer moodboard', 'no la repitas',
     'si en la conversación apareció malestar fuerte', 'no la hagas']) assert.ok(a.includes(t), `falta «${t}»`);
@@ -51,7 +52,8 @@ test('la sección «Proponer una mejora» está al final, con sus cinco puntos',
   // El temario del curso de Git, una vez, con la etiqueta del asistente y su ancla
   const temario = L.conUtm(`${L.WEB_ES}/full-path-landing#temario`, 'asistente');
   assert.equal(s.split(`«Git, GitHub y Second Brain»: [temario](${temario})`).length - 1, 1);
-  assert.equal(md.split('full-path-landing').length - 1, 1, 'el temario sale una sola vez');
+  assert.ok(s.includes('sin el enlace si ya diste el del temario al final de su moodboard'), 'no repite el enlace si ya lo dio');
+  assert.equal(md.split(`(${temario})`).length - 1, 2, 'el temario, con su enlace, al final del moodboard y en «Proponer una mejora»');
 });
 
 test('CONTRIBUTING.md dice qué se acepta, qué no y quién lo revisa, y el README lo enlaza', () => {

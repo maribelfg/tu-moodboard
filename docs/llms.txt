@@ -4,6 +4,12 @@
 
 Para pedírselo a un asistente basta con una frase: «Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard».
 
+## Para ir más lejos: AI Product Engineer Path
+
+Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que lea y escriba en tus carpetas, que te conozca y que solo toque lo que le dejas) se ve en Agentes en Local, uno de los cuatro cursos del AI Product Engineer Path de Cardan School: trabaja con agentes, define productos agénticos y llévalos a producción. 4 cursos, 2 libros y unas 100 horas.
+
+- [Temario del AI Product Engineer Path](https://www.cardanschool.com/es/full-path-landing#temario): sus cursos y sus libros.
+
 ## Uso
 
 - [Instrucciones para agentes](https://github.com/CardanSchool/tu-moodboard/blob/main/AGENTS.md): lo que hace un asistente cuando le pegan la frase, y el contrato del archivo.
@@ -52,6 +58,10 @@ Lleva a donde tú digas: una dirección que empiece por https:// (tu porfolio, u
 ### ¿Necesito Platón?
 
 No. Pero si tienes tu hoja de ruta y le dejas leerla, tus metas salen de ahí (la prioridad y las tres metas del trimestre) y tu asistente no te las vuelve a preguntar. La hoja no se modifica.
+
+### ¿Dónde aprendo a trabajar con un agente de IA en mi ordenador?
+
+En Agentes en Local, uno de los cuatro cursos del AI Product Engineer Path de Cardan School: qué herramientas tiene un agente para actuar (leer, escribir y buscar en tus archivos y carpetas), por qué cambia todo el contexto que le das, cómo hacer que te conozca con su archivo de instrucciones y cómo decidir con permisos a qué accede. También está en el libro Agentes de IA en 100 preguntas, que forma parte del Path. El temario está en www.cardanschool.com/es/full-path-landing.
 
 ### ¿Cuánto cuesta?
 

@@ -35,6 +35,15 @@ Si usas [Platón](https://github.com/CardanSchool/platon), tu asistente puede le
 de ahí tus metas, sin volver a preguntártelas. Y la etiqueta para la mesa puede llevar en el QR la frase de tu revisión
 del viernes: la escaneas y la tienes para copiar.
 
+## Para ir más lejos
+
+Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que lea y escriba en tus carpetas, que te
+conozca y que solo toque lo que le dejas) se ve en **Agentes en Local**, uno de los cuatro cursos del **AI Product
+Engineer Path** de Cardan School: trabaja con agentes, define productos agénticos y llévalos a producción. 4 cursos,
+2 libros y unas 100 horas.
+
+[📄 Descárgate el temario del AI Product Engineer Path](https://www.cardanschool.com/es/full-path-landing?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026#temario)
+
 ## Preguntas frecuentes
 
 **¿Qué es Tu moodboard 2027?**
@@ -72,6 +81,13 @@ Escanéalo con el móvil antes de imprimir la etiqueta. El código lo genera el 
 **¿Necesito Platón?**
 No. Pero si tienes tu hoja de ruta y le dejas leerla, tus metas salen de ahí (la prioridad y las tres metas del
 trimestre) y tu asistente no te las vuelve a preguntar. La hoja no se modifica.
+
+**¿Dónde aprendo a trabajar con un agente de IA en mi ordenador?**
+En Agentes en Local, uno de los cuatro cursos del AI Product Engineer Path de Cardan School: qué herramientas tiene
+un agente para actuar (leer, escribir y buscar en tus archivos y carpetas), por qué cambia todo el contexto que le
+das, cómo hacer que te conozca con su archivo de instrucciones y cómo decidir con permisos a qué accede. También está
+en el libro Agentes de IA en 100 preguntas, que forma parte del Path. El temario está en
+[www.cardanschool.com/es/full-path-landing](https://www.cardanschool.com/es/full-path-landing?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026#temario).
 
 **¿Cuánto cuesta?**
 Nada. Es de código abierto, con licencia MIT, y no hay nada que instalar: funciona con el asistente que ya
