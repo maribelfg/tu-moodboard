@@ -39,7 +39,7 @@ export function faq() {
 
 // --- Para buscadores, asistentes y redes (GEO). Nada de esto carga nada: son textos y direcciones. ---
 export const TITULO = 'Tu moodboard 2027 · Tus metas, a la vista todo el año';
-export const DESCRIPCION = 'Haz con tu asistente de IA tu moodboard de 2027, con tus metas y tus fotos: fondo de móvil y de ordenador, A4 y etiqueta para la mesa. '
+export const DESCRIPCION = 'Haz con tu asistente de IA tu moodboard de 2027, con tus metas y un collage de tus imágenes: fondo de móvil y de ordenador, A4 y etiqueta para la mesa. '
   + 'Una herramienta abierta de Cardan School.';
 // Las imágenes para redes (1200 × 630) y para la vista previa del repo (1280 × 640): `node src/og-image.mjs`.
 export const OG = { url: `${L.PAGINA}og.png`, ancho: 1200, alto: 630,
@@ -90,7 +90,7 @@ export function llmsTxt() {
   const repo = L.REPO.replace('https://', ''), min = (s) => `${s[0].toLowerCase()}${s.slice(1)}`, F = formatos(), t = ([w, h]) => `${w} × ${h}`;
   return `# Tu moodboard 2027
 
-> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas, la palabra del año y cuatro colores, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
+> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
 
 Para pedírselo a un asistente basta con una frase: «${L.FRASE}».
 
@@ -110,7 +110,7 @@ ${plano(masLejos().parrafo)}
 ## Datos clave
 
 - Los cuatro formatos, a su tamaño: móvil (${t(F.movil)} px), ordenador (${t(F.escritorio)} px), A4 (${t(F.a4)} px) y etiqueta para la mesa (${t(F.etiqueta)} px, se imprime a 10 × 15 cm).
-- Entre una y cinco metas, cortas; una palabra del año; cuatro colores para las casillas sin foto; hasta tres fotos.
+- Entre una y tres metas, muy cortas; una palabra del año; hasta doce imágenes, en collage o en cuadrícula. Los colores salen de las imágenes.
 - Las fotos se leen en el navegador de la persona. El asistente no las pide, no las sube y no las mete en el archivo; tampoco busca ni genera imágenes.
 - El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.

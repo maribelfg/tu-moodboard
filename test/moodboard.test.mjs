@@ -19,7 +19,8 @@ const datos = () => { const i = script.indexOf('const MOODBOARD = {'), j = scrip
 
 test('un solo archivo que no carga nada ni envía nada', () => {
   assert.ok(/<!doctype html>/i.test(html) && html.includes('name="viewport"'));
-  assert.doesNotMatch(html, /<(link|img|iframe|video|audio)\b|\ssrc="/i, 'no carga nada');
+  assert.doesNotMatch(html, /<(link|iframe|video|audio)\b|\ssrc="/i, 'no carga nada');
+  assert.deepEqual(html.match(/<img\b[^>]*>/gi), ['<img id="vista" alt="Vista previa del moodboard">'], 'la única imagen es la vista previa, sin nada de fuera');
   const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
   assert.doesNotMatch(css, /@import|url\(/i);
   assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon|FormData|localStorage|indexedDB|innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/, 'sin red, sin guardar y texto como texto');
@@ -37,10 +38,10 @@ test('las fotos se eligen en la página y no van en el archivo', () => {
 test('sus datos van en el bloque MOODBOARD, al principio, con todos sus campos', () => {
   assert.ok(script.trimStart().startsWith('// ---') && script.indexOf('const MOODBOARD = {') < 700);
   const m = datos();
-  for (const k of ['titulo', 'palabra', 'metas', 'colores']) assert.ok(k in m, `falta ${k}`);
-  assert.ok(m.metas.length >= 1 && m.metas.length <= 5);
-  for (const meta of m.metas) assert.ok(meta.length <= 60, `meta larga: ${meta}`);
-  assert.equal(m.colores.length, 4);
+  for (const k of ['titulo', 'palabra', 'metas']) assert.ok(k in m, `falta ${k}`);
+  assert.ok(m.metas.length >= 1 && m.metas.length <= 3);
+  for (const meta of m.metas) assert.ok(meta.length <= 30, `meta larga: ${meta}`);
+  assert.ok(!('colores' in m), 'los colores salen de las imágenes');
 });
 
 test('los cuatro formatos tienen su tamaño', () => {
@@ -55,5 +56,16 @@ test('el pie, igual en la página y en las imágenes', () => {
 
 
 test('la etiqueta y los fondos no llevan código QR', () => {
-  assert.doesNotMatch(script, /qr/i);
+  assert.doesNotMatch(script, /\bqr/i);
+});
+
+test('hasta doce imágenes, reducidas al cargarlas, en collage o en cuadrícula, y la paleta sale de ellas', () => {
+  assert.match(script, /const MAX = 12, LADO = 1600;/);
+  assert.match(script, /\.slice\(0, MAX - fotos\.length\)/);
+  for (const c of ['collage', 'cuadricula']) assert.ok(html.includes(`data-composicion="${c}"`), `falta ${c}`);
+  assert.match(script, /function paleta\(\)/);
+});
+
+test('el archivo sigue siendo pequeño, para que un chat lo pueda escribir entero', () => {
+  assert.ok(Buffer.byteLength(html) <= 16 * 1024, `pesa ${Buffer.byteLength(html)} bytes`);
 });

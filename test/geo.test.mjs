@@ -61,7 +61,7 @@ test('los datos estructurados: aplicación, código, organización y preguntas f
 test('lo que dicen las preguntas frecuentes es lo que dicen AGENTS.md y el ejemplo', () => {
   const a = rd('AGENTS.md').replace(/\s+/g, ' '), todo = faq().map((q) => `${q.q} ${q.a}`).join(' ');
   // Tal cual en los dos
-  for (const t of ['moodboard.html', 'mi-moodboard', 'entre una y cinco', '1080 × 1920', '1920 × 1080', '10 × 15 cm', 'hasta tres',
+  for (const t of ['moodboard.html', 'mi-moodboard', 'entre una y tres', '1080 × 1920', '1920 × 1080', '10 × 15 cm', 'hasta doce',
     'la prioridad y las tres metas del trimestre', 'La hoja no se modifica',
     'el A4 y la etiqueta también se imprimen desde ahí']) {
     assert.ok(a.includes(t), `AGENTS.md ya no dice «${t}»`);
@@ -69,14 +69,14 @@ test('lo que dicen las preguntas frecuentes es lo que dicen AGENTS.md y el ejemp
   }
   // Lo mismo, dicho al asistente («su») y a la persona («tu»)
   for (const [enAgents, enFaq] of [['no salen de su navegador', 'No salen de tu navegador'], ['propón tres a partir de sus metas', 'te propone tres a partir de tus metas'], ['Tú no generas ni buscas imágenes', 'Tampoco busca ni genera imágenes'],
-    ['Sus colores:** cuatro', 'cuatro colores'], ['desde su ordenador o su móvil', 'desde tu ordenador o tu móvil'], ['Una pregunta cada vez', 'de una en una'],
+    ['Los colores salen de sus imágenes', 'Los colores del moodboard salen de tus imágenes'], ['desde su ordenador o su móvil', 'desde tu ordenador o tu móvil'], ['Una pregunta cada vez', 'de una en una'],
     ['el archivo entero en un bloque de código, y cómo guardarlo', 'el archivo entero para copiar y cómo guardarlo']]) {
     assert.ok(a.includes(enAgents), `AGENTS.md ya no dice «${enAgents}»`);
     assert.ok(todo.includes(enFaq), `las preguntas frecuentes no dicen «${enFaq}»`);
   }
-  // Y lo que hace el archivo de ejemplo: tres fotos como mucho
+  // Y lo que hace el archivo de ejemplo: doce imágenes como mucho
   const ej = rd('ejemplo', 'moodboard.html');
-  assert.ok(ej.includes('.slice(0, 3 - fotos.length)'));
+  assert.ok(ej.includes('.slice(0, MAX - fotos.length)'));
   assert.ok(todo.includes(L.FRASE), 'la frase, tal cual');
   assert.doesNotMatch(todo, /gratis|descuento|oferta/i, 'no se vende por precio');
 });

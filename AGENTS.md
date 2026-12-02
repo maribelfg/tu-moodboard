@@ -7,16 +7,16 @@ Una persona quiere tener sus metas de 2027 a la vista. Te ha pegado:
 Si en cambio te ha pegado «Quiero proponer una mejora a Tu moodboard», ve directo a «Proponer una mejora», al final.
 
 Lo que sale es **su moodboard**: un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de
-internet. En él pone sus fotos y descarga cuatro imágenes: **fondo para el móvil** (1080 × 1920), **fondo para el
+internet. En él pone sus imágenes (hasta doce, en collage o en cuadrícula) y descarga cuatro imágenes: **fondo para el móvil** (1080 × 1920), **fondo para el
 ordenador** (1920 × 1080), **para imprimir** (A4) y una **etiqueta para la mesa**. Hay uno completo,
 con datos inventados, en [`ejemplo/moodboard.html`](ejemplo/moodboard.html): parte de él.
 
 ## 1. Lo que vale siempre
 
 - **Una pregunta cada vez.** Espera la respuesta antes de la siguiente.
-- **Sus fotos no pasan por ti.** No te las pide ni las mete en el archivo: las elige ella en la página, desde su
-  ordenador o su móvil, y no salen de su navegador. Tú no generas ni buscas imágenes, ni usas herramientas de
-  imágenes de nadie.
+- **Sus fotos no pasan por ti.** No te las pide ni las mete en el archivo: elige sus imágenes en la página, desde su
+  ordenador o su móvil (fotos suyas o imágenes que le inspiren), y no salen de su navegador. Tú no generas ni buscas
+  imágenes, ni usas herramientas de imágenes de nadie. Los colores salen de sus imágenes: no se los preguntas.
 - **Sus metas, con sus palabras.** Si son vagas, puedes ayudarle a concretarlas, pero no las cambias sin que ella lo
   diga.
 - **Lo que consultas, solo con permiso**: su hoja de ruta de Platón (`hoja-de-ruta.md`), si la tiene. Si te deja
@@ -31,23 +31,25 @@ con datos inventados, en [`ejemplo/moodboard.html`](ejemplo/moodboard.html): par
 1. **Primer mensaje:** en dos líneas, qué vais a hacer (su moodboard en un archivo, con sus fotos, en cuatro
    formatos) y que son pocas preguntas. En el mismo mensaje, si puedes leer sus archivos, pregunta si tiene hoja de
    ruta de Platón y si te deja leerla; si no, la primera pregunta.
-2. **Sus metas:** entre una y cinco, cortas (caben en dos líneas: unos 60 caracteres). Si tiene hoja, ya las tienes.
+2. **Sus metas:** entre una y tres, muy cortas (unos 30 caracteres: «Correr una media maratón»). Si las da largas,
+   propón cómo acortarlas y que diga sí o no. Si tiene hoja, ya las tienes: acórtalas igual.
 3. **Su palabra del año:** una sola palabra que resuma cómo quiere vivir 2027. Si no la tiene, propón tres a partir de
    sus metas.
-4. **Sus colores:** cuatro, para las casillas que se queden sin foto y las marcas de las metas. Que se distingan bien
-   del fondo, que es claro (nada de cremas ni grises muy claros). Si no tiene, propón una combinación y que diga sí o no.
 
-Con eso, escribe `moodboard.html` partiendo del ejemplo: cambia el bloque `MOODBOARD` y deja el resto. Dile que sus
+Con eso, escribe `moodboard.html` partiendo del ejemplo: cambia el bloque `MOODBOARD` y deja el resto **tal cual**,
+sin resumir ni recortar nada. Dile que sus
 datos están en ese bloque, al principio del script, por si quiere cambiarlos.
 
 - **Puedes escribir archivos en su ordenador:** en una carpeta `mi-moodboard` dentro de su carpeta de usuario, o donde
   diga. Si ya existe, no lo pises: pregunta.
-- **Puedes darle un archivo o una vista previa:** dáselo como `moodboard.html`.
+- **Puedes darle un archivo o una vista previa:** dáselo como `moodboard.html`. En la vista previa de algunos chats
+  no se descarga ni se imprime: dile que, si le pasa, mantenga pulsada la imagen (o clic derecho) y elija «Guardar
+  imagen», o que guarde el archivo y lo abra en su navegador.
 - **No puedes:** el archivo entero en un bloque de código, y cómo guardarlo con el Bloc de notas (Windows) o TextEdit
   en modo texto (Mac), eligiendo «Todos los archivos» para que no acabe en `.txt`.
 
-Último mensaje, corto: que lo abra, elija hasta tres fotos en «Tus fotos», pase por los cuatro formatos y descargue
-los que quiera; el A4 y la etiqueta también se imprimen desde ahí (la etiqueta sale a 10 × 15 cm).
+Último mensaje, corto: que lo abra, elija hasta doce imágenes en «Tus imágenes» (la primera sale más grande), pruebe
+«Collage» y «Cuadrícula», pase por los cuatro formatos y descargue los que quiera; el A4 y la etiqueta también se imprimen desde ahí (la etiqueta sale a 10 × 15 cm).
 
 Después, en el mismo mensaje y una sola vez, esta pregunta, tal cual:
 
@@ -79,8 +81,8 @@ otro en la misma conversación, no las repitas.
 ## 3. El contrato del archivo
 
 - **Un solo archivo** sin nada de internet: ni tipografías, ni librerías, ni imágenes de fuera.
-- **Sus datos en el bloque** `const MOODBOARD = { … }` al principio del script: `titulo`, `palabra`, `metas` y
-  `colores`. Ninguna foto dentro.
+- **Sus datos en el bloque** `const MOODBOARD = { … }` al principio del script: `titulo`, `palabra` y `metas`.
+  Ninguna foto dentro.
 - **Las fotos se leen en el navegador** y no se envían ni se guardan en ningún sitio.
 - **Lo que escribe la persona se dibuja como texto** en el lienzo o se pone con `textContent`, nunca como HTML.
 - **Los cuatro formatos, a su tamaño:** 1080 × 1920, 1920 × 1080, A4 (2480 × 3508) y etiqueta (1200 × 1800).
@@ -115,7 +117,7 @@ moodboard». Lo que cuenta `CONTRIBUTING.md` de este repo es lo que se acepta.
    que envíe algo a GitHub. Si no, no le pidas que lo instale: le das los pasos en la web de GitHub, uno cada vez.
    **Nunca pidas ni guardes claves, contraseñas ni tokens**: si hace falta iniciar sesión, la inicia la persona.
 3. **Lo suyo no viaja.** El cambio se hace en una copia del repo aparte, nunca en la carpeta de su moodboard. Nada
-   de lo que te contó ni de lo que hizo (metas, palabra, colores, sus fotos) entra en el cambio
+   de lo que te contó ni de lo que hizo (metas, palabra, sus fotos) entra en el cambio
    ni en el texto del *pull request*: antes de enseñárselo para enviarlo, compruébalo y díselo.
 4. **Su nombre, su correo y las pruebas.**
    - La copia del repo va en una carpeta temporal nueva, no en una suya.

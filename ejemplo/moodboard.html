@@ -8,26 +8,28 @@
   :root { --fondo: #F7F5F1; --tinta: #1A1714; --suave: #6B6560; --raya: #E2DCD3; --boton: #1A1714; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
   h1 { font: 700 clamp(30px, 6vw, 44px)/1.1 Georgia, serif; margin: 40px 0 8px; }
   .sub { color: var(--suave); margin: 0 0 24px; }
   .panel { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
   .caja { background: white; border: 1px solid var(--raya); border-radius: 6px; padding: 20px; }
+  .caja + .caja { margin-top: 16px; }
   .caja h2 { font: 700 18px/1.3 Georgia, serif; margin: 0 0 10px; }
   .nota { color: var(--suave); font-size: 14px; margin: 8px 0 0; }
-  .miniaturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
-  .miniaturas button { padding: 0; border: 0; background: none; aspect-ratio: 1; cursor: pointer; position: relative; }
+  .aviso { color: #9A3B1E; font-size: 14px; margin: 8px 0 0; }
+  .miniaturas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+  .miniaturas button { padding: 0; border: 0; background: none; aspect-ratio: 1; cursor: pointer; }
   .miniaturas canvas { width: 100%; height: 100%; border-radius: 4px; display: block; }
-  .formatos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .grupo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
   button { font: 600 14px/1 system-ui, sans-serif; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--boton); background: white; color: var(--tinta); cursor: pointer; }
   button[aria-pressed="true"], button.principal { background: var(--boton); color: white; }
   button:focus-visible, input:focus-visible { outline: 3px solid #2B4C7E; outline-offset: 2px; }
-  #vista { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border: 1px solid var(--raya); background: white; display: block; }
+  #vista { width: 100%; height: auto; max-height: 72vh; object-fit: contain; border: 1px solid var(--raya); background: white; display: block; }
   .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   footer { border-top: 1px solid var(--raya); margin-top: 40px; padding-top: 16px; padding-bottom: 40px; font-size: 13px; color: var(--suave); }
   footer a { color: inherit; }
   #impresion { display: none; }
-  @media (max-width: 720px) { .panel { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .panel { grid-template-columns: 1fr; } }
   @media print {
     body > *:not(#impresion) { display: none !important; }
     #impresion { display: block; }
@@ -42,24 +44,34 @@
   <div class="panel">
     <div>
       <section class="caja">
-        <h2>Tus fotos</h2>
+        <h2>Tus imágenes</h2>
         <input type="file" id="fotos" accept="image/*" multiple aria-describedby="nota-fotos">
-        <p class="nota" id="nota-fotos">Hasta tres. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo. Toca una para quitarla.</p>
+        <p class="nota" id="nota-fotos">Hasta doce: fotos tuyas o imágenes que te inspiren. La primera sale más grande. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo. Toca una para quitarla.</p>
+        <p class="aviso" id="aviso" hidden></p>
         <div class="miniaturas" id="miniaturas"></div>
+      </section>
+      <section class="caja">
+        <h2>Composición</h2>
+        <div class="grupo" role="group" aria-label="Composición">
+          <button type="button" data-composicion="collage" aria-pressed="true">Collage</button>
+          <button type="button" data-composicion="cuadricula" aria-pressed="false">Cuadrícula</button>
+        </div>
+        <p class="nota">Los colores salen de tus imágenes.</p>
       </section>
     </div>
     <section class="caja">
-      <div class="formatos" role="group" aria-label="Formato">
+      <div class="grupo" role="group" aria-label="Formato">
         <button type="button" data-formato="movil" aria-pressed="true">Móvil</button>
         <button type="button" data-formato="escritorio" aria-pressed="false">Escritorio</button>
         <button type="button" data-formato="a4" aria-pressed="false">Para imprimir (A4)</button>
         <button type="button" data-formato="etiqueta" aria-pressed="false">Etiqueta para la mesa</button>
       </div>
-      <canvas id="vista" aria-label="Vista previa del moodboard"></canvas>
+      <img id="vista" alt="Vista previa del moodboard">
       <div class="acciones">
         <button type="button" class="principal" id="descargar">Descargar imagen</button>
         <button type="button" id="imprimir">Imprimir</button>
       </div>
+      <p class="nota">Si no se descarga (pasa en la vista previa de algunos chats), mantén pulsada la imagen o haz clic derecho y elige «Guardar imagen». Para imprimir, abre el archivo en tu navegador.</p>
     </section>
   </div>
 </main>
@@ -68,115 +80,157 @@
 
 <script>
 // ---------------------------------------------------------------------------------------------------------
-// TU MOODBOARD: cambia lo de este bloque. El resto del archivo no hace falta tocarlo. Tus fotos no van aquí:
+// TU MOODBOARD: cambia lo de este bloque. El resto del archivo no hace falta tocarlo. Tus imágenes no van aquí:
 // se eligen en la página y no salen de tu navegador.
 // Ejemplo con datos inventados.
 // ---------------------------------------------------------------------------------------------------------
 const MOODBOARD = {
   titulo: 'Mi 2027',
   palabra: 'Constancia', // la palabra de tu año
-  metas: [
-    'Correr una media maratón en abril',
-    'Leer un libro al mes',
-    'Lanzar mi primer producto antes del verano',
+  metas: [ // hasta tres, cortas
+    'Correr una media maratón',
+    'Un libro al mes',
+    'Lanzar mi primer producto',
   ],
-  colores: ['#2B4C7E', '#C4693A', '#5E7D5A', '#D9B44A'], // los de tus casillas sin foto
 };
 // ---------------------------------------------------------------------------------------------------------
 
 const $ = (id) => document.getElementById(id);
 const FORMATOS = { movil: [1080, 1920], escritorio: [1920, 1080], a4: [2480, 3508], etiqueta: [1200, 1800] };
 const CREDITO = 'Hecho con Tu moodboard · Cardan School · www.cardanschool.com';
-const fotos = []; // imágenes elegidas: solo en memoria
-let formato = 'movil';
+const BASE = ['#2B4C7E', '#C4693A', '#5E7D5A', '#D9B44A', '#7A5C8E', '#3E7C7B']; // sin imágenes
+const MAX = 12, LADO = 1600; // imágenes como mucho y su lado mayor al cargarlas
+const fotos = []; // imágenes elegidas, reducidas: solo en memoria
+let formato = 'movil', composicion = 'collage', colores = BASE;
 
-function partir(g, texto, ancho) {
-  const lineas = []; let linea = '';
-  for (const p of String(texto).split(/\s+/)) { const t = linea ? `${linea} ${p}` : p; if (linea && g.measureText(t).width > ancho) { lineas.push(linea); linea = p; } else linea = t; }
-  if (linea) lineas.push(linea); return lineas;
+// Los colores más presentes en las imágenes, sin blancos ni negros y distintos entre sí.
+function paleta() {
+  if (!fotos.length) return BASE;
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const g = c.getContext('2d', { willReadFrequently: true }), cubos = new Map();
+  for (const f of fotos) {
+    g.drawImage(f, 0, 0, 32, 32); const d = g.getImageData(0, 0, 32, 32).data;
+    for (let i = 0; i < d.length; i += 4) {
+      const [r, v, a] = [d[i], d[i + 1], d[i + 2]], l = (r + v + a) / 765;
+      if (l > 0.9 || l < 0.1) continue;
+      const k = (r >> 5) * 64 + (v >> 5) * 8 + (a >> 5), e = cubos.get(k) || [0, 0, 0, 0];
+      e[0] += r; e[1] += v; e[2] += a; e[3]++; cubos.set(k, e);
+    }
+  }
+  const elegidos = [];
+  for (const [r, v, a, n] of [...cubos.values()].sort((x, y) => y[3] - x[3])) {
+    const col = [r / n, v / n, a / n].map(Math.round);
+    if (elegidos.every((o) => Math.hypot(o[0] - col[0], o[1] - col[1], o[2] - col[2]) > 70)) elegidos.push(col);
+    if (elegidos.length === 6) break;
+  }
+  const hex = elegidos.map((c3) => '#' + c3.map((x) => x.toString(16).padStart(2, '0')).join(''));
+  return hex.concat(BASE).slice(0, 6);
 }
-// Una foto (o un bloque de color) recortada para llenar su casilla sin deformarse.
-function casilla(g, i, x, y, w, h) {
+
+// Reparte un rectángulo en n casillas. Collage: la primera ocupa más y el resto se parte por el lado largo.
+function casillas(x, y, w, h, n, hueco) {
+  if (composicion === 'cuadricula') {
+    const cols = Math.max(1, Math.round(Math.sqrt(n * w / h))), filas = Math.ceil(n / cols), r = [];
+    for (let i = 0; i < n; i++) {
+      const fila = Math.floor(i / cols), enFila = fila === filas - 1 ? n - fila * cols : cols, cw = (w - hueco * (enFila - 1)) / enFila, ch = (h - hueco * (filas - 1)) / filas;
+      r.push([x + (i % cols) * (cw + hueco), y + fila * (ch + hueco), cw, ch]);
+    }
+    return r;
+  }
+  const partir = (x, y, w, h, n, nivel) => {
+    if (n === 1) return [[x, y, w, h]];
+    const a = nivel === 0 ? 1 : Math.floor(n / 2), k = nivel === 0 ? Math.min(0.55, 1.6 / n + 0.2) : a / n * (nivel % 2 ? 1.12 : 0.9);
+    if (w >= h) { const w1 = (w - hueco) * k; return [...partir(x, y, w1, h, a, nivel + 1), ...partir(x + w1 + hueco, y, w - w1 - hueco, h, n - a, nivel + 1)]; }
+    const h1 = (h - hueco) * k; return [...partir(x, y, w, h1, a, nivel + 1), ...partir(x, y + h1 + hueco, w, h - h1 - hueco, n - a, nivel + 1)];
+  };
+  return partir(x, y, w, h, n, 0);
+}
+// Una imagen (o un bloque de color) recortada para llenar su casilla sin deformarse.
+function casilla(g, i, [x, y, w, h]) {
   const img = fotos[i];
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
-  if (img) {
-    const k = Math.max(w / img.width, h / img.height), iw = img.width * k, ih = img.height * k;
-    g.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
-  } else {
-    g.fillStyle = MOODBOARD.colores[i % MOODBOARD.colores.length]; g.fillRect(x, y, w, h);
-    g.globalAlpha = 0.18; g.fillStyle = '#FFFFFF';
-    g.beginPath(); g.arc(x + w * 0.75, y + h * 0.3, Math.min(w, h) * 0.32, 0, Math.PI * 2); g.fill();
-  }
+  if (img) { const k = Math.max(w / img.width, h / img.height); g.drawImage(img, x + (w - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k); }
+  else { g.fillStyle = colores[i % colores.length]; g.fillRect(x, y, w, h); }
   g.restore();
+}
+function collage(g, x, y, w, h, u) {
+  const n = Math.max(fotos.length, 5);
+  casillas(x, y, w, h, n, 1.2 * u).forEach((r, i) => casilla(g, i, r));
+}
+function ajustar(g, texto, peso, tam, ancho, familia) {
+  do g.font = `${peso} ${tam}px ${familia}`; while (g.measureText(texto).width > ancho && (tam *= 0.92) > 8);
+  return tam;
+}
+function metas(g, x, y, ancho, u, tam) {
+  MOODBOARD.metas.slice(0, 3).forEach((meta, i) => {
+    g.fillStyle = colores[i % colores.length]; g.fillRect(x, y - tam * 0.8, 1.1 * u, tam);
+    g.fillStyle = '#1A1714'; ajustar(g, meta, 400, tam, ancho - 3 * u, 'system-ui, sans-serif'); g.fillText(meta, x + 3 * u, y);
+    y += tam * 1.7;
+  });
 }
 
 function dibujar(cv, f) {
   const [W, H] = FORMATOS[f]; cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'), u = Math.min(W, H) / 100; // unidad proporcional
+  const g = cv.getContext('2d'), u = Math.min(W, H) / 100, M = 6 * u;
   g.fillStyle = '#F7F5F1'; g.fillRect(0, 0, W, H);
-  const M = 6 * u;
 
-  if (f === 'etiqueta') {
-    g.fillStyle = MOODBOARD.colores[0]; g.fillRect(0, 0, W, 14 * u);
-    g.fillStyle = '#FFFFFF'; g.font = `700 ${7 * u}px Georgia, serif`; g.fillText(MOODBOARD.palabra, M, 10 * u);
-    g.fillStyle = '#1A1714'; g.font = `700 ${6 * u}px Georgia, serif`;
-    let y = 28 * u; for (const l of partir(g, MOODBOARD.metas[0] || MOODBOARD.titulo, W - 2 * M).slice(0, 3)) { g.fillText(l, M, y); y += 7.5 * u; }
-    // Debajo de la meta, su primera foto (o su color) hasta el pie
-    const fy = y + 2 * u; casilla(g, 0, M, fy, W - 2 * M, H - fy - 12 * u);
-    g.fillStyle = '#6B6560'; g.textAlign = 'center';
-    g.font = `400 ${2.2 * u}px system-ui, sans-serif`; g.fillText(CREDITO, W / 2, H - 6 * u); g.textAlign = 'left';
+  if (W > H) { // Escritorio: el collage de fondo y una tarjeta con la palabra y las metas
+    collage(g, 0, 0, W, H, u);
+    const nm = Math.min(MOODBOARD.metas.length, 3), tw = W * 0.36, th = (29 + nm * 6.1 + 4.5) * u, tx = M, ty = H - th - M;
+    g.fillStyle = 'rgba(247,245,241,0.94)'; g.fillRect(tx, ty, tw, th);
+    g.fillStyle = '#6B6560'; g.font = `600 ${3 * u}px system-ui, sans-serif`; g.fillText(MOODBOARD.titulo.toLocaleUpperCase('es'), tx + 4 * u, ty + 8 * u);
+    g.fillStyle = '#1A1714'; ajustar(g, MOODBOARD.palabra, 700, 12 * u, tw - 8 * u, 'Georgia, serif'); g.fillText(MOODBOARD.palabra, tx + 4 * u, ty + 20 * u);
+    metas(g, tx + 4 * u, ty + 29 * u, tw - 8 * u, u, 3.6 * u);
+    g.fillStyle = '#6B6560'; g.font = `400 ${1.5 * u}px system-ui, sans-serif`; g.fillText(CREDITO, tx + 4 * u, ty + th - 2.5 * u);
     return;
   }
-
-  // Cabecera: título y palabra del año
-  g.fillStyle = '#6B6560'; g.font = `600 ${3 * u}px system-ui, sans-serif`; g.fillText(MOODBOARD.titulo.toLocaleUpperCase('es'), M, M + 3 * u);
-  g.fillStyle = '#1A1714'; g.font = `700 ${11 * u}px Georgia, serif`; g.fillText(MOODBOARD.palabra, M, M + 15 * u);
-
-  const vertical = H > W, top = M + 22 * u, hueco = 1.6 * u;
-  // Zona de fotos y zona de metas
-  const fotosAlto = vertical ? H * 0.52 : H - top - M, fotosAncho = vertical ? W - 2 * M : W * 0.58;
-  const cols = 3, filas = 2, cw = (fotosAncho - hueco * (cols - 1)) / cols, ch = (fotosAlto - hueco * (filas - 1)) / filas;
-  // Mosaico: una grande (2×2) y dos pequeñas
-  casilla(g, 0, M, top, cw * 2 + hueco, ch * 2 + hueco);
-  casilla(g, 1, M + (cw + hueco) * 2, top, cw, ch);
-  casilla(g, 2, M + (cw + hueco) * 2, top + ch + hueco, cw, ch);
-
-  const mx = vertical ? M : M + fotosAncho + 4 * u, my = vertical ? top + fotosAlto + 6 * u : top, mw = vertical ? W - 2 * M : W - mx - M;
-  g.fillStyle = '#6B6560'; g.font = `600 ${2.6 * u}px system-ui, sans-serif`; g.fillText('MIS METAS', mx, my);
-  let y = my + 7 * u;
-  MOODBOARD.metas.slice(0, 5).forEach((meta, i) => {
-    g.fillStyle = MOODBOARD.colores[i % MOODBOARD.colores.length]; g.fillRect(mx, y - 3.6 * u, 1.2 * u, 4.6 * u);
-    g.fillStyle = '#1A1714'; g.font = `400 ${4 * u}px system-ui, sans-serif`;
-    for (const l of partir(g, meta, mw - 4 * u).slice(0, 2)) { g.fillText(l, mx + 3.4 * u, y); y += 5.2 * u; }
-    y += 2.6 * u;
-  });
-
-  // Crédito, abajo
-  g.fillStyle = '#6B6560'; g.font = `400 ${1.8 * u}px system-ui, sans-serif`; g.fillText(CREDITO, M, H - M);
+  // Vertical (móvil, A4 y etiqueta): la palabra arriba, el collage en medio y las metas debajo
+  g.fillStyle = '#6B6560'; g.font = `600 ${3.2 * u}px system-ui, sans-serif`; g.fillText(MOODBOARD.titulo.toLocaleUpperCase('es'), M, M + 3 * u);
+  g.fillStyle = '#1A1714'; ajustar(g, MOODBOARD.palabra, 700, 13 * u, W - 2 * M, 'Georgia, serif'); g.fillText(MOODBOARD.palabra, M, M + 17 * u);
+  const top = M + 23 * u, nm = Math.min(MOODBOARD.metas.length, 3), alto = H - top - M - 5 * u - nm * 7 * u;
+  collage(g, M, top, W - 2 * M, alto, u);
+  metas(g, M, top + alto + 8 * u, W - 2 * M, u, 4.2 * u);
+  g.fillStyle = '#6B6560'; g.font = `400 ${1.8 * u}px system-ui, sans-serif`; g.fillText(CREDITO, M, H - M + 2 * u);
 }
 
-function pintar() { dibujar($('vista'), formato); }
+function pintar() {
+  colores = paleta(); const cv = document.createElement('canvas'); dibujar(cv, formato);
+  cv.toBlob((b) => { if (b) { URL.revokeObjectURL($('vista').src); $('vista').src = URL.createObjectURL(b); } }, 'image/png');
+}
 function miniaturas() {
   $('miniaturas').replaceChildren(...fotos.map((img, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Quitar la foto ${i + 1}`);
-    const c = document.createElement('canvas'); c.width = 120; c.height = 120;
-    const g = c.getContext('2d'), k = Math.max(120 / img.width, 120 / img.height);
-    g.drawImage(img, (120 - img.width * k) / 2, (120 - img.height * k) / 2, img.width * k, img.height * k);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Quitar la imagen ${i + 1}`);
+    const c = document.createElement('canvas'); c.width = c.height = 120;
+    const k = Math.max(120 / img.width, 120 / img.height); c.getContext('2d').drawImage(img, (120 - img.width * k) / 2, (120 - img.height * k) / 2, img.width * k, img.height * k);
     b.append(c); b.addEventListener('click', () => { fotos.splice(i, 1); miniaturas(); pintar(); });
     return b;
   }));
 }
+// Cada imagen se reduce al cargarla (lado mayor de 1600 px) para que el móvil no se atasque.
+function reducir(img) {
+  const k = Math.min(1, LADO / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src); return c;
+}
 $('fotos').addEventListener('change', (e) => {
-  const archivos = [...e.target.files].filter((f) => f.type.startsWith('image/')).slice(0, 3 - fotos.length);
-  Promise.all(archivos.map((f) => new Promise((res) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null); img.src = URL.createObjectURL(f); })))
-    .then((imgs) => { for (const img of imgs) if (img) fotos.push(img); e.target.value = ''; miniaturas(); pintar(); });
+  const archivos = [...e.target.files].slice(0, MAX - fotos.length);
+  Promise.all(archivos.map((f) => new Promise((res) => { const img = new Image(); img.onload = () => res(reducir(img)); img.onerror = () => res(null); img.src = URL.createObjectURL(f); })))
+    .then((imgs) => {
+      for (const img of imgs) if (img) fotos.push(img);
+      const fallan = imgs.filter((x) => !x).length;
+      $('aviso').hidden = !fallan;
+      $('aviso').textContent = fallan ? `${fallan === 1 ? 'Una imagen no se ha podido abrir' : `${fallan} imágenes no se han podido abrir`}. Si son fotos del iPhone (HEIC), compártelas como JPG o abre este archivo en Safari.` : '';
+      e.target.value = ''; miniaturas(); pintar();
+    });
 });
-for (const b of document.querySelectorAll('[data-formato]')) {
-  b.addEventListener('click', () => {
-    formato = b.dataset.formato;
-    for (const x of document.querySelectorAll('[data-formato]')) x.setAttribute('aria-pressed', String(x === b));
-    pintar();
-  });
+for (const [dato, fijar] of [['formato', (v) => { formato = v; }], ['composicion', (v) => { composicion = v; }]]) {
+  for (const b of document.querySelectorAll(`[data-${dato}]`)) {
+    b.addEventListener('click', () => {
+      fijar(b.dataset[dato]);
+      for (const x of document.querySelectorAll(`[data-${dato}]`)) x.setAttribute('aria-pressed', String(x === b));
+      pintar();
+    });
+  }
 }
 const NOMBRES = { movil: 'fondo-movil', escritorio: 'fondo-escritorio', a4: 'moodboard-a4', etiqueta: 'etiqueta-mesa' };
 $('descargar').addEventListener('click', () => {

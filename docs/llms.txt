@@ -1,6 +1,6 @@
 # Tu moodboard 2027
 
-> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas, la palabra del año y cuatro colores, y entrega un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
+> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y entrega un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
 
 Para pedírselo a un asistente basta con una frase: «Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard».
 
@@ -20,7 +20,7 @@ Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que 
 ## Datos clave
 
 - Los cuatro formatos, a su tamaño: móvil (1080 × 1920 px), ordenador (1920 × 1080 px), A4 (2480 × 3508 px) y etiqueta para la mesa (1200 × 1800 px, se imprime a 10 × 15 cm).
-- Entre una y cinco metas, cortas; una palabra del año; cuatro colores para las casillas sin foto; hasta tres fotos.
+- Entre una y tres metas, muy cortas; una palabra del año; hasta doce imágenes, en collage o en cuadrícula. Los colores salen de las imágenes.
 - Las fotos se leen en el navegador de la persona. El asistente no las pide, no las sube y no las mete en el archivo; tampoco busca ni genera imágenes.
 - El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.
@@ -40,15 +40,15 @@ Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordena
 
 ### ¿Qué me pregunta?
 
-Pocas cosas, de una en una: tus metas (entre una y cinco, cortas), tu palabra del año (si no la tienes, te propone tres a partir de tus metas) y cuatro colores.
+Pocas cosas, de una en una: tus metas (entre una y tres, muy cortas) y tu palabra del año (si no la tienes, te propone tres a partir de tus metas).
 
 ### ¿Qué formatos salen?
 
-Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para imprimir y etiqueta para la mesa, que se imprime a 10 × 15 cm. Los descargas como imagen desde el propio archivo; el A4 y la etiqueta también se imprimen desde ahí.
+Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para imprimir y etiqueta para la mesa, que se imprime a 10 × 15 cm. Los descargas como imagen desde el propio archivo; el A4 y la etiqueta también se imprimen desde ahí. En la vista previa de algunos chats no se descarga: mantén pulsada la imagen (o clic derecho) y elige «Guardar imagen».
 
 ### ¿Qué pasa con mis fotos?
 
-Las eliges tú en la página, hasta tres, desde tu ordenador o tu móvil. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo, y tu asistente no las ve ni te las pide. Tampoco busca ni genera imágenes. Las casillas que se quedan sin foto van en tus colores.
+Las eliges tú en la página, hasta doce, desde tu ordenador o tu móvil: fotos tuyas o imágenes que te inspiren. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo, y tu asistente no las ve ni te las pide. Tampoco busca ni genera imágenes. Los colores del moodboard salen de tus imágenes, y las casillas que se quedan sin imagen van en esos colores. Si son fotos del iPhone (HEIC) y no se abren, compártelas como JPG o abre el archivo en Safari.
 
 ### ¿Necesito Platón?
 

@@ -2,7 +2,7 @@
 
 **Una herramienta abierta de [Cardan School](https://www.cardanschool.com/es?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026) · YOUR AI-NATIVE SCHOOL.**
 
-Haz con tu asistente de IA tu moodboard de 2027: tus metas, tu palabra del año y tus fotos, en **un solo archivo**
+Haz con tu asistente de IA tu moodboard de 2027: tus metas, tu palabra del año y un collage con hasta doce imágenes, en **un solo archivo**
 que se abre con doble clic. De ahí salen cuatro imágenes: **fondo para el móvil**, **fondo para el ordenador**, una
 versión **para imprimir** (A4) y una **etiqueta para la mesa**.
 
@@ -14,17 +14,17 @@ Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard
 
 Pruébalo antes con el de ejemplo: [cardanschool.github.io/tu-moodboard](https://cardanschool.github.io/tu-moodboard/).
 
-**In English.** Tu moodboard turns your 2027 goals, your word of the year and your own photos into phone and desktop
+**In English.** Tu moodboard turns your 2027 goals, your word of the year and a collage of up to twelve images into phone and desktop
 wallpapers, a printable A4 and a desk label, in a single HTML file. For now it works in Spanish.
 
 ## Cómo funciona
 
-Tu asistente lee este repo y sigue [`AGENTS.md`](AGENTS.md). Te pregunta, de una en una: tus metas, tu palabra del año
-y tus colores. Después te da `moodboard.html`. Lo abres, eliges hasta tres fotos y
-descargas o imprimes cada formato.
+Tu asistente lee este repo y sigue [`AGENTS.md`](AGENTS.md). Te pregunta, de una en una: tus metas y tu palabra del año.
+Después te da `moodboard.html`. Lo abres, eliges hasta doce imágenes (fotos tuyas o imágenes que te inspiren), escoges
+collage o cuadrícula y descargas o imprimes cada formato. Los colores salen de tus imágenes.
 
 **Tus fotos no salen de tu navegador.** No se suben a ningún sitio ni se guardan en el archivo, y tu asistente no las
-ve. Tampoco busca ni genera imágenes: el moodboard es con las tuyas.
+ve. Tampoco busca ni genera imágenes: el moodboard es con las que elijas tú.
 
 Hay uno de ejemplo, con datos inventados, en [`ejemplo/moodboard.html`](ejemplo/moodboard.html). Descárgalo y ábrelo
 con doble clic, o pruébalo en [la página](https://cardanschool.github.io/tu-moodboard/).
@@ -57,18 +57,20 @@ carpeta `mi-moodboard`; si es un chat, te da el archivo o, si no puede, el archi
 guardarlo.
 
 **¿Qué me pregunta?**
-Pocas cosas, de una en una: tus metas (entre una y cinco, cortas), tu palabra del año (si no la tienes, te propone
-tres a partir de tus metas) y cuatro colores.
+Pocas cosas, de una en una: tus metas (entre una y tres, muy cortas) y tu palabra del año (si no la tienes, te
+propone tres a partir de tus metas).
 
 **¿Qué formatos salen?**
 Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para
 imprimir y etiqueta para la mesa, que se imprime a 10 × 15 cm. Los descargas como imagen desde el propio archivo;
-el A4 y la etiqueta también se imprimen desde ahí.
+el A4 y la etiqueta también se imprimen desde ahí. En la vista previa de algunos chats no se descarga: mantén
+pulsada la imagen (o clic derecho) y elige «Guardar imagen».
 
 **¿Qué pasa con mis fotos?**
-Las eliges tú en la página, hasta tres, desde tu ordenador o tu móvil. No salen de tu navegador: no se suben a
+Las eliges tú en la página, hasta doce, desde tu ordenador o tu móvil: fotos tuyas o imágenes que te inspiren. No salen de tu navegador: no se suben a
 ningún sitio ni se guardan en el archivo, y tu asistente no las ve ni te las pide. Tampoco busca ni genera
-imágenes. Las casillas que se quedan sin foto van en tus colores.
+imágenes. Los colores del moodboard salen de tus imágenes, y las casillas que se quedan sin imagen van en esos
+colores. Si son fotos del iPhone (HEIC) y no se abren, compártelas como JPG o abre el archivo en Safari.
 
 **¿Necesito Platón?**
 No. Pero si tienes tu hoja de ruta y le dejas leerla, tus metas salen de ahí (la prioridad y las tres metas del
