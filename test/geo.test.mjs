@@ -18,8 +18,8 @@ test('docs/llms.txt está al día (si falla: npm run build) y cuenta qué es, la
   const txt = rd('docs', 'llms.txt');
   assert.equal(txt, llmsTxt());
   assert.ok(txt.startsWith('# Tu moodboard 2027\n\n> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School'));
-  for (const t of [L.FRASE, L.REPO, L.PAGINA, `${L.PAGINA}${L.EJEMPLO}`, 'moodboard.html', 'Las fotos no salen de su navegador', 'no carga nada de internet',
-    '1080 × 1920', '1920 × 1080', '2480 × 3508', '1200 × 1800', '10 × 15 cm', 'tampoco busca ni genera imágenes', 'La hoja no se modifica',
+  for (const t of [L.FRASE, L.REPO, L.PAGINA, `${L.PAGINA}${L.EJEMPLO}`, 'moodboard.html', 'no salen de su navegador', 'no carga nada de internet', 'la persona adjunta las fotos',
+    '1080 × 1920', '1920 × 1080', '2480 × 3508', '1200 × 1800', '10 × 15 cm', 'no busca ni genera imágenes', 'La hoja no se modifica',
     'Licencia: MIT', 'YOUR AI-NATIVE SCHOOL', '## Preguntas frecuentes', '## In English']) assert.ok(txt.includes(t), `llms.txt: falta «${t}»`);
 });
 
@@ -68,7 +68,7 @@ test('lo que dicen las preguntas frecuentes es lo que dicen AGENTS.md y el ejemp
     assert.ok(todo.includes(t), `las preguntas frecuentes no dicen «${t}»`);
   }
   // Lo mismo, dicho al asistente («su») y a la persona («tu»)
-  for (const [enAgents, enFaq] of [['no salen de su navegador', 'No salen de tu navegador'], ['propón tres a partir de sus metas', 'te propone tres a partir de tus metas'], ['Tú no generas ni buscas imágenes', 'Tampoco busca ni genera imágenes'],
+  for (const [enAgents, enFaq] of [['sin que salgan de ahí', 'Si prefieres que no salgan de tu navegador'], ['pasan por el chat como cualquier archivo que adjunte', 'pasan por el chat, como cualquier archivo que adjuntes'], ['propón tres a partir de sus metas', 'te propone tres a partir de tus metas'], ['Tú no generas ni buscas imágenes', 'Tampoco busca ni genera imágenes'],
     ['Los colores salen de sus imágenes', 'Los colores del moodboard salen de tus imágenes'], ['desde su ordenador o su móvil', 'desde tu ordenador o tu móvil'], ['Una pregunta cada vez', 'de una en una'],
     ['el archivo entero en un bloque de código, y cómo guardarlo', 'el archivo entero para copiar y cómo guardarlo']]) {
     assert.ok(a.includes(enAgents), `AGENTS.md ya no dice «${enAgents}»`);
@@ -110,10 +110,10 @@ test(`el calendario de adviento: día ${DIA}; la línea del pie y la del último
   const enlace = `[${L.ADVIENTO_VISIBLE}](${L.conUtm(L.ADVIENTO, 'asistente')})`;
   assert.ok(plano.includes(`Hasta el 25 de diciembre de 2026: «Tu moodboard es el día ${DIA} del calendario de adviento de Cardan School: cada día, una herramienta nueva en ${enlace}»`));
   assert.ok(plano.includes(`Desde el 26 de diciembre de 2026: «Tu moodboard forma parte del calendario de adviento 2026 de Cardan School: ${enlace}»`));
-  assert.ok(plano.includes('nunca dentro del archivo, y una sola vez'));
+  assert.ok(plano.includes('nunca dentro del archivo ni de las imágenes, y una sola vez'));
   assert.equal(a.match(/calendario de adviento/g).length, 2, 'la línea del calendario solo está en el último mensaje');
   assert.equal(a.split(enlace).length - 1, 2, 'con su enlace, una vez por fecha');
-  assert.ok(a.indexOf('calendario de adviento') > a.indexOf('Último mensaje, corto') && a.lastIndexOf(L.ADVIENTO_VISIBLE) < a.indexOf('## 3. El contrato del archivo'), 'va al final de los pasos');
+  assert.ok(a.indexOf('calendario de adviento') > a.indexOf('Último mensaje, corto') && a.lastIndexOf(L.ADVIENTO_VISIBLE) < a.indexOf('## 3. El programa'), 'va al final de los pasos');
   // El moodboard no la lleva: su único enlace sigue siendo el del pie
   const ej = rd('ejemplo', 'moodboard.html');
   assert.ok(!ej.includes('calendario de adviento') && !ej.includes(L.ADVIENTO_VISIBLE));
@@ -160,7 +160,7 @@ test('el temario del AI Product Engineer Path es el destino: llms.txt, datos est
   assert.ok(html.includes(`<a class="boton" href="${L.conUtm(`${L.TEMARIO}#temario`, 'pagina').replace(/&/g, '&amp;')}">`), 'la página lleva el botón del temario');
   assert.ok(faq().some((q) => /AI Product Engineer Path/.test(q.a) && /Agentes en Local/.test(q.a)), 'una pregunta frecuente lleva al Path');
   // El último mensaje: el temario antes que el calendario, y la pregunta de la mejora antes de los dos
-  const fin = a.slice(a.indexOf('Y al final de ese mensaje, dos líneas'), a.indexOf('## 3. El contrato del archivo'));
+  const fin = a.slice(a.indexOf('Y al final de ese mensaje, dos líneas'), a.indexOf('## 3. El programa'));
   assert.ok(fin.indexOf('full-path-landing') > 0 && fin.indexOf('full-path-landing') < fin.indexOf('calendario de adviento'), 'el temario va primero');
   assert.ok(fin.includes(`(${L.conUtm(`${L.TEMARIO}#temario`, 'asistente')})`), 'con su marca de origen y su ancla');
 });

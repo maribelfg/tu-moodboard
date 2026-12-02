@@ -90,7 +90,7 @@ export function llmsTxt() {
   const repo = L.REPO.replace('https://', ''), min = (s) => `${s[0].toLowerCase()}${s.slice(1)}`, F = formatos(), t = ([w, h]) => `${w} × ${h}`;
   return `# Tu moodboard 2027
 
-> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
+> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y hace cuatro imágenes con hasta doce fotos de la persona: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. En un chat que ejecuta código (Claude, ChatGPT), la persona adjunta las fotos y el asistente ejecuta un programa de Python que va en las instrucciones. Con un agente en su ordenador, o si lo prefiere, recibe un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet: ahí elige las fotos y no salen de su navegador. En español.
 
 Para pedírselo a un asistente basta con una frase: «${L.FRASE}».
 
@@ -111,7 +111,7 @@ ${plano(masLejos().parrafo)}
 
 - Los cuatro formatos, a su tamaño: móvil (${t(F.movil)} px), ordenador (${t(F.escritorio)} px), A4 (${t(F.a4)} px) y etiqueta para la mesa (${t(F.etiqueta)} px, se imprime a 10 × 15 cm).
 - Entre una y tres metas, muy cortas; una palabra del año; hasta doce imágenes, en collage o en cuadrícula. Los colores salen de las imágenes.
-- Las fotos se leen en el navegador de la persona. El asistente no las pide, no las sube y no las mete en el archivo; tampoco busca ni genera imágenes.
+- En un chat, las fotos que adjunta la persona solo se usan para su moodboard. En \`moodboard.html\` se leen en su navegador y no se guardan en el archivo. El asistente no busca ni genera imágenes.
 - El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.
 - Lo que escribe la persona se dibuja como texto, nunca como HTML. No hay nada que instalar.
@@ -124,7 +124,7 @@ ${faq().map(({ q, a }) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## In English
 
-Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions and gives you a single HTML file that works offline. You pick your photos in the page: they never leave your browser, and the assistant never sees them. To use it, tell your assistant: "${L.FRASE}". For now the instructions and the page are in Spanish.
+Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions. In a chat that runs code, you attach your photos and it gives you the four images. If you prefer, it gives you a single HTML file that works offline, where you pick your photos and they never leave your browser. To use it, tell your assistant: "${L.FRASE}". For now the instructions and the page are in Spanish.
 
 ## Más herramientas de Cardan School
 
@@ -170,6 +170,14 @@ export function buildPage() {
     .replace('<!--SCRIPTS-->', () => script(app));
 }
 
+// El programa que ejecuta un chat va dentro de AGENTS.md (una sola lectura para el chat); su fuente es src/moodboard.py.
+export const programa = () => fs.readFileSync(path.join(here, 'moodboard.py'), 'utf8').replace(/\r\n/g, '\n');
+export function agentesConPrograma(md = rdRaiz('AGENTS.md')) {
+  const i = md.indexOf('<!--PROGRAMA-->'), j = md.indexOf('<!--/PROGRAMA-->');
+  if (i < 0 || j < i) throw new Error('AGENTS.md ya no tiene el hueco <!--PROGRAMA-->');
+  return `${md.slice(0, i)}<!--PROGRAMA-->\n\`\`\`python\n${programa().trimEnd()}\n\`\`\`\n${md.slice(j)}`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const docs = path.join(raiz, 'docs');
   fs.mkdirSync(docs, { recursive: true });
@@ -180,4 +188,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(`docs/${L.EJEMPLO}`);
   fs.writeFileSync(path.join(docs, 'llms.txt'), llmsTxt());
   console.log('docs/llms.txt');
+  fs.writeFileSync(path.join(raiz, 'AGENTS.md'), agentesConPrograma());
+  console.log('AGENTS.md (programa)');
 }

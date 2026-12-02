@@ -21,7 +21,7 @@ test('el ejemplo que se prueba en la página es el de ejemplo/moodboard.html, si
   const html = buildPage();
   assert.match(html, /<iframe class="ejemplo" src="ejemplo\.html" title="[^"]+"><\/iframe>/, 'se prueba dentro de la página');
   assert.ok(html.includes('<a href="ejemplo.html">Ábrelo a pantalla completa</a>'), 'y se puede abrir aparte');
-  assert.ok(html.includes('Tus fotos no salen de tu navegador.'), 'lo dice antes de pedir las fotos');
+  assert.ok(html.includes('Aquí tus fotos no salen de tu navegador.'), 'lo dice antes de pedir las fotos');
   assert.equal((html.match(/<iframe/g) || []).length, 1);
 });
 

@@ -1,6 +1,6 @@
 # Tu moodboard 2027
 
-> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y entrega un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
+> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas y la palabra del año, y hace cuatro imágenes con hasta doce fotos de la persona: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. En un chat que ejecuta código (Claude, ChatGPT), la persona adjunta las fotos y el asistente ejecuta un programa de Python que va en las instrucciones. Con un agente en su ordenador, o si lo prefiere, recibe un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de internet: ahí elige las fotos y no salen de su navegador. En español.
 
 Para pedírselo a un asistente basta con una frase: «Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard».
 
@@ -21,7 +21,7 @@ Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que 
 
 - Los cuatro formatos, a su tamaño: móvil (1080 × 1920 px), ordenador (1920 × 1080 px), A4 (2480 × 3508 px) y etiqueta para la mesa (1200 × 1800 px, se imprime a 10 × 15 cm).
 - Entre una y tres metas, muy cortas; una palabra del año; hasta doce imágenes, en collage o en cuadrícula. Los colores salen de las imágenes.
-- Las fotos se leen en el navegador de la persona. El asistente no las pide, no las sube y no las mete en el archivo; tampoco busca ni genera imágenes.
+- En un chat, las fotos que adjunta la persona solo se usan para su moodboard. En `moodboard.html` se leen en su navegador y no se guardan en el archivo. El asistente no busca ni genera imágenes.
 - El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.
 - Lo que escribe la persona se dibuja como texto, nunca como HTML. No hay nada que instalar.
@@ -32,11 +32,11 @@ Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que 
 
 ### ¿Qué es Tu moodboard 2027?
 
-Una herramienta abierta de Cardan School para tener tus metas de 2027 a la vista. Con tu asistente de IA haces un solo archivo, moodboard.html, con tus metas, tu palabra del año y tus fotos, y de él descargas cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir y una etiqueta para la mesa.
+Una herramienta abierta de Cardan School para tener tus metas de 2027 a la vista. Con tu asistente de IA haces tu moodboard, con tus metas, tu palabra del año y tus fotos, en cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir y una etiqueta para la mesa.
 
 ### ¿Con qué asistentes funciona?
 
-Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordenador. Le pegas la frase «Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard». Si puede escribir archivos, lo guarda en una carpeta mi-moodboard; si es un chat, te da el archivo o, si no puede, el archivo entero para copiar y cómo guardarlo.
+Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordenador. Le pegas la frase «Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard». Si es un chat que ejecuta código, como Claude o ChatGPT, adjuntas tus imágenes y te da las cuatro imágenes hechas. Si es un agente en tu ordenador, te deja moodboard.html en una carpeta mi-moodboard. Si es un chat que no ejecuta código, te da moodboard.html o, si no puede, el archivo entero para copiar y cómo guardarlo; lo abres en tu navegador, no en la vista previa del chat.
 
 ### ¿Qué me pregunta?
 
@@ -44,11 +44,11 @@ Pocas cosas, de una en una: tus metas (entre una y tres, muy cortas) y tu palabr
 
 ### ¿Qué formatos salen?
 
-Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para imprimir y etiqueta para la mesa, que se imprime a 10 × 15 cm. Los descargas como imagen desde el propio archivo; el A4 y la etiqueta también se imprimen desde ahí. En la vista previa de algunos chats no se descarga: mantén pulsada la imagen (o clic derecho) y elige «Guardar imagen».
+Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para imprimir y etiqueta para la mesa, que se imprime a 10 × 15 cm. En el chat te los da como imágenes para descargar. Con moodboard.html los descargas desde el propio archivo, y el A4 y la etiqueta también se imprimen desde ahí.
 
 ### ¿Qué pasa con mis fotos?
 
-Las eliges tú en la página, hasta doce, desde tu ordenador o tu móvil: fotos tuyas o imágenes que te inspiren. No salen de tu navegador: no se suben a ningún sitio ni se guardan en el archivo, y tu asistente no las ve ni te las pide. Tampoco busca ni genera imágenes. Los colores del moodboard salen de tus imágenes, y las casillas que se quedan sin imagen van en esos colores. Si son fotos del iPhone (HEIC) y no se abren, compártelas como JPG o abre el archivo en Safari.
+Las eliges tú, hasta doce, desde tu ordenador o tu móvil: fotos tuyas o imágenes que te inspiren. En un chat las adjuntas y pasan por el chat, como cualquier archivo que adjuntes; tu asistente solo las usa para tu moodboard, sin describirlas ni comentarlas. Si prefieres que no salgan de tu navegador, pídele moodboard.html y elígelas ahí: no se suben a ningún sitio ni se guardan en el archivo. Tampoco busca ni genera imágenes. Los colores del moodboard salen de tus imágenes, y las casillas que se quedan sin imagen van en esos colores. Si son fotos del iPhone (HEIC) y no se abren, compártelas como JPG.
 
 ### ¿Necesito Platón?
 
@@ -64,7 +64,7 @@ Nada. Es de código abierto, con licencia MIT, y no hay nada que instalar: funci
 
 ## In English
 
-Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions and gives you a single HTML file that works offline. You pick your photos in the page: they never leave your browser, and the assistant never sees them. To use it, tell your assistant: "Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard". For now the instructions and the page are in Spanish.
+Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions. In a chat that runs code, you attach your photos and it gives you the four images. If you prefer, it gives you a single HTML file that works offline, where you pick your photos and they never leave your browser. To use it, tell your assistant: "Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard". For now the instructions and the page are in Spanish.
 
 ## Más herramientas de Cardan School
 

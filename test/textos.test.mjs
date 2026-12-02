@@ -38,7 +38,8 @@ test('lo interno no se sube, la licencia es MIT y el único código es el que mo
   assert.ok(rd('.gitignore').split('\n').map((l) => l.trim()).includes('CLAUDE.md'));
   assert.equal(JSON.parse(rd('package.json')).license, 'MIT');
   assert.match(rd('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Cardan School/);
-  // Nada se ejecuta en el equipo de quien usa la herramienta: ni órdenes ni scripts fuera de src/ y test/.
+  // Nada se ejecuta en el equipo de quien usa la herramienta: ni órdenes ni scripts fuera de src/ y test/. El programa
+  // de src/moodboard.py lo ejecuta un chat en su propio entorno, y va copiado dentro de AGENTS.md.
   assert.deepEqual(archivos().filter((f) => !/^(test|src)\//.test(f) && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), []);
   assert.ok(!archivos().some((f) => f.startsWith('.github/workflows/')), 'los tests se pasan en local, no en GitHub');
   assert.doesNotMatch(rd('AGENTS.md'), /\bnpm |\bnode |src\/|docs\//, 'las instrucciones no mandan ejecutar nada del repo');
@@ -46,10 +47,11 @@ test('lo interno no se sube, la licencia es MIT y el único código es el que mo
   assert.equal(pkg.dependencies, undefined); assert.equal(pkg.devDependencies, undefined);
 });
 
-test('las instrucciones no tocan las fotos, no generan imágenes y leen la hoja sin repreguntar', () => {
+test('las fotos solo para su moodboard, con la opción de que no salgan del navegador; sin generar imágenes y leyendo la hoja sin repreguntar', () => {
   const a = rd('AGENTS.md').replace(/\s+/g, ' ');
-  for (const t of ['Sus fotos no pasan por ti', 'no salen de su navegador', 'no generas ni buscas imágenes', 'las metas salen de ahí y no se las vuelves a preguntar',
-    'La hoja no se modifica', 'No pidas, subas ni guardes sus fotos', 'No generes ni busques imágenes', 'Una pregunta cada vez']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
+  for (const t of ['Sus imágenes, solo para su moodboard.', 'Antes de que las adjunte, dile que pasan por el chat', 'sin que salgan de ahí (la vía de `moodboard.html`)',
+    'No las describes, no las comentas y no las usas para nada más.', 'no salen de su navegador', 'no generas ni buscas imágenes', 'las metas salen de ahí y no se las vuelves a preguntar',
+    'La hoja no se modifica', 'No uses sus imágenes para nada que no sea su moodboard', 'No generes ni busques imágenes', 'Una pregunta cada vez']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
 });
 
 const VETADAS = /(?<![\p{L}])(fácil(es|mente)?|facilísim[oa]s?|trucos?|hacks?|secretos?|democratiz\p{L}*|disruptiv[oa]s?|revolucionari[oa]s?|atelier|oficios?)(?![\p{L}])/giu;
