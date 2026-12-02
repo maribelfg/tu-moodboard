@@ -19,7 +19,7 @@ test('docs/llms.txt está al día (si falla: npm run build) y cuenta qué es, la
   assert.equal(txt, llmsTxt());
   assert.ok(txt.startsWith('# Tu moodboard 2027\n\n> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School'));
   for (const t of [L.FRASE, L.REPO, L.PAGINA, `${L.PAGINA}${L.EJEMPLO}`, 'moodboard.html', 'Las fotos no salen de su navegador', 'no carga nada de internet',
-    '1080 × 1920', '1920 × 1080', '2480 × 3508', '1200 × 1800', '10 × 15 cm', '213 caracteres', 'tampoco busca ni genera imágenes', 'La hoja no se modifica',
+    '1080 × 1920', '1920 × 1080', '2480 × 3508', '1200 × 1800', '10 × 15 cm', 'tampoco busca ni genera imágenes', 'La hoja no se modifica',
     'Licencia: MIT', 'YOUR AI-NATIVE SCHOOL', '## Preguntas frecuentes', '## In English']) assert.ok(txt.includes(t), `llms.txt: falta «${t}»`);
 });
 
@@ -61,24 +61,22 @@ test('los datos estructurados: aplicación, código, organización y preguntas f
 test('lo que dicen las preguntas frecuentes es lo que dicen AGENTS.md y el ejemplo', () => {
   const a = rd('AGENTS.md').replace(/\s+/g, ' '), todo = faq().map((q) => `${q.q} ${q.a}`).join(' ');
   // Tal cual en los dos
-  for (const t of ['moodboard.html', 'mi-moodboard', 'entre una y cinco', '1080 × 1920', '1920 × 1080', '10 × 15 cm', 'https://', 'hasta tres',
-    'la prioridad y las tres metas del trimestre', 'La hoja no se modifica', 'lectores de QR enseñan el texto pero no dejan copiarlo con un toque',
+  for (const t of ['moodboard.html', 'mi-moodboard', 'entre una y cinco', '1080 × 1920', '1920 × 1080', '10 × 15 cm', 'hasta tres',
+    'la prioridad y las tres metas del trimestre', 'La hoja no se modifica',
     'el A4 y la etiqueta también se imprimen desde ahí']) {
     assert.ok(a.includes(t), `AGENTS.md ya no dice «${t}»`);
     assert.ok(todo.includes(t), `las preguntas frecuentes no dicen «${t}»`);
   }
   // Lo mismo, dicho al asistente («su») y a la persona («tu»)
-  for (const [enAgents, enFaq] of [['no salen de su navegador', 'No salen de tu navegador'], ['Como mucho, 213 caracteres', '213 caracteres como mucho'],
-    ['propón tres a partir de sus metas', 'te propone tres a partir de tus metas'], ['Tú no generas ni buscas imágenes', 'Tampoco busca ni genera imágenes'],
+  for (const [enAgents, enFaq] of [['no salen de su navegador', 'No salen de tu navegador'], ['propón tres a partir de sus metas', 'te propone tres a partir de tus metas'], ['Tú no generas ni buscas imágenes', 'Tampoco busca ni genera imágenes'],
     ['Sus colores:** cuatro', 'cuatro colores'], ['desde su ordenador o su móvil', 'desde tu ordenador o tu móvil'], ['Una pregunta cada vez', 'de una en una'],
-    ['el archivo entero en un bloque de código, y cómo guardarlo', 'el archivo entero para copiar y cómo guardarlo'],
-    ['que escanee el QR con el móvil antes de imprimirla', 'Escanéalo con el móvil antes de imprimir la etiqueta']]) {
+    ['el archivo entero en un bloque de código, y cómo guardarlo', 'el archivo entero para copiar y cómo guardarlo']]) {
     assert.ok(a.includes(enAgents), `AGENTS.md ya no dice «${enAgents}»`);
     assert.ok(todo.includes(enFaq), `las preguntas frecuentes no dicen «${enFaq}»`);
   }
-  // Y lo que hace el archivo de ejemplo: tres fotos como mucho y 213 bytes en el QR
+  // Y lo que hace el archivo de ejemplo: tres fotos como mucho
   const ej = rd('ejemplo', 'moodboard.html');
-  assert.ok(ej.includes('.slice(0, 3 - fotos.length)') && ej.includes('máximo 213 bytes'));
+  assert.ok(ej.includes('.slice(0, 3 - fotos.length)'));
   assert.ok(todo.includes(L.FRASE), 'la frase, tal cual');
   assert.doesNotMatch(todo, /gratis|descuento|oferta/i, 'no se vende por precio');
 });

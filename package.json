@@ -1,7 +1,7 @@
 {
   "name": "tu-moodboard",
   "version": "0.1.0",
-  "description": "Tu moodboard 2027 con tus fotos y tus metas: fondo de móvil, de escritorio, A4 y etiqueta para la mesa con QR, en un solo archivo HTML.",
+  "description": "Tu moodboard 2027 con tus fotos y tus metas: fondo de móvil, de escritorio, A4 y etiqueta para la mesa, en un solo archivo HTML.",
   "license": "MIT",
   "author": "Cardan School",
   "homepage": "https://github.com/CardanSchool/tu-moodboard#readme",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/CardanSchool/tu-moodboard.git"
   },
-  "keywords": ["moodboard", "vision-board", "qr-code", "ai-agents", "agents-md", "claude-code", "single-file", "no-dependencies"],
+  "keywords": ["moodboard", "vision-board", "ai-agents", "agents-md", "claude-code", "single-file", "no-dependencies"],
   "private": true,
   "type": "module",
   "engines": { "node": ">=18" },

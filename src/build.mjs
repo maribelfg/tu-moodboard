@@ -39,11 +39,11 @@ export function faq() {
 
 // --- Para buscadores, asistentes y redes (GEO). Nada de esto carga nada: son textos y direcciones. ---
 export const TITULO = 'Tu moodboard 2027 · Tus metas, a la vista todo el año';
-export const DESCRIPCION = 'Haz con tu asistente de IA tu moodboard de 2027, con tus metas y tus fotos: fondo de móvil y de ordenador, A4 y etiqueta con QR. '
+export const DESCRIPCION = 'Haz con tu asistente de IA tu moodboard de 2027, con tus metas y tus fotos: fondo de móvil y de ordenador, A4 y etiqueta para la mesa. '
   + 'Una herramienta abierta de Cardan School.';
 // Las imágenes para redes (1200 × 630) y para la vista previa del repo (1280 × 640): `node src/og-image.mjs`.
 export const OG = { url: `${L.PAGINA}og.png`, ancho: 1200, alto: 630,
-  alt: 'Tu moodboard 2027: tus metas, a la vista todo el año. El moodboard de ejemplo como fondo de móvil y como etiqueta para la mesa con código QR, de Cardan School.' };
+  alt: 'Tu moodboard 2027: tus metas, a la vista todo el año. El moodboard de ejemplo como fondo de móvil y como etiqueta para la mesa, de Cardan School.' };
 const CALENDARIO = 'Calendario de adviento 2026 de Cardan School';
 const BUILDER_RECAP_QUE = 'Tu año construyendo con IA, en tarjetas para compartir.';
 const PLATON_QUE = 'Tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.';
@@ -90,7 +90,7 @@ export function llmsTxt() {
   const repo = L.REPO.replace('https://', ''), min = (s) => `${s[0].toLowerCase()}${s.slice(1)}`, F = formatos(), t = ([w, h]) => `${w} × ${h}`;
   return `# Tu moodboard 2027
 
-> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas, la palabra del año, cuatro colores y a dónde lleva el código QR, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa con un código QR. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
+> Tu moodboard 2027 es una herramienta de código abierto (MIT) de Cardan School para tener las metas del año a la vista, con el asistente de IA que la persona ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, las metas, la palabra del año y cuatro colores, y entrega un solo archivo, \`moodboard.html\`, que se abre con doble clic y no carga nada de internet. En él la persona elige hasta tres fotos y descarga cuatro imágenes: fondo para el móvil, fondo para el ordenador, una versión para imprimir (A4) y una etiqueta para la mesa. Las fotos no salen de su navegador: no se suben, no se guardan en el archivo y el asistente no las ve. En español.
 
 Para pedírselo a un asistente basta con una frase: «${L.FRASE}».
 
@@ -112,8 +112,7 @@ ${plano(masLejos().parrafo)}
 - Los cuatro formatos, a su tamaño: móvil (${t(F.movil)} px), ordenador (${t(F.escritorio)} px), A4 (${t(F.a4)} px) y etiqueta para la mesa (${t(F.etiqueta)} px, se imprime a 10 × 15 cm).
 - Entre una y cinco metas, cortas; una palabra del año; cuatro colores para las casillas sin foto; hasta tres fotos.
 - Las fotos se leen en el navegador de la persona. El asistente no las pide, no las sube y no las mete en el archivo; tampoco busca ni genera imágenes.
-- El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera. El código QR lo genera el propio archivo.
-- El código QR de la etiqueta lleva una dirección que empiece por \`https://\` o un texto de 213 caracteres como mucho. Con Platón, puede llevar la frase de la revisión del viernes.
+- El archivo no carga nada de internet ni envía nada: sin tipografías, librerías ni imágenes de fuera.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.
 - Lo que escribe la persona se dibuja como texto, nunca como HTML. No hay nada que instalar.
 - Tu moodboard 2027 es el día ${L.DIA} del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [${L.ADVIENTO_VISIBLE}](${L.ADVIENTO}).
@@ -125,7 +124,7 @@ ${faq().map(({ q, a }) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## In English
 
-Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label with a QR code. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions and gives you a single HTML file that works offline. You pick your photos in the page: they never leave your browser, and the assistant never sees them. To use it, tell your assistant: "${L.FRASE}". For now the instructions and the page are in Spanish.
+Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 2027 goals, your word of the year and your own photos into a phone wallpaper, a desktop wallpaper, a printable A4 and a desk label. Your AI assistant (Claude, ChatGPT, Gemini or an agent on your computer) asks a few questions and gives you a single HTML file that works offline. You pick your photos in the page: they never leave your browser, and the assistant never sees them. To use it, tell your assistant: "${L.FRASE}". For now the instructions and the page are in Spanish.
 
 ## Más herramientas de Cardan School
 

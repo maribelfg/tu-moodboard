@@ -71,9 +71,8 @@ test('en el moodboard, el enlace del pie lleva utm_medium=moodboard, y las imág
     for (const u of enlaces) revisar(u, ['moodboard'], f.join('/'));
     // Ninguna otra dirección de la web escrita con https: ni en el código ni en lo que se dibuja
     assert.deepEqual((html.match(WEB) || []).map(sinAmp), enlaces, `${f.join('/')}: la web solo está en el enlace del pie`);
-    // Las imágenes llevan la dirección como texto dibujado (no se pulsa) y el QR, lo que diga la persona
+    // Las imágenes llevan la dirección como texto dibujado (no se pulsa)
     assert.ok(html.includes("const CREDITO = 'Hecho con Tu moodboard · Cardan School · www.cardanschool.com'"));
-    assert.doesNotMatch(html.slice(html.indexOf('const MOODBOARD = {'), html.indexOf('// QR:inicio')), /cardanschool\.com/, 'el QR del ejemplo no lleva a la web');
   }
 });
 

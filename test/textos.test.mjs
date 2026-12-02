@@ -49,8 +49,7 @@ test('lo interno no se sube, la licencia es MIT y el único código es el que mo
 test('las instrucciones no tocan las fotos, no generan imágenes y leen la hoja sin repreguntar', () => {
   const a = rd('AGENTS.md').replace(/\s+/g, ' ');
   for (const t of ['Sus fotos no pasan por ti', 'no salen de su navegador', 'no generas ni buscas imágenes', 'las metas salen de ahí y no se las vuelves a preguntar',
-    'La hoja no se modifica', 'No pidas, subas ni guardes sus fotos', 'No generes ni busques imágenes', 'Una pregunta cada vez',
-    'algunos lectores de QR enseñan el texto pero no dejan copiarlo']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
+    'La hoja no se modifica', 'No pidas, subas ni guardes sus fotos', 'No generes ni busques imágenes', 'Una pregunta cada vez']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
 });
 
 const VETADAS = /(?<![\p{L}])(fácil(es|mente)?|facilísim[oa]s?|trucos?|hacks?|secretos?|democratiz\p{L}*|disruptiv[oa]s?|revolucionari[oa]s?|atelier|oficios?)(?![\p{L}])/giu;

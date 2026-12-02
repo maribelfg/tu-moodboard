@@ -4,7 +4,7 @@
 
 Haz con tu asistente de IA tu moodboard de 2027: tus metas, tu palabra del año y tus fotos, en **un solo archivo**
 que se abre con doble clic. De ahí salen cuatro imágenes: **fondo para el móvil**, **fondo para el ordenador**, una
-versión **para imprimir** (A4) y una **etiqueta para la mesa** con un código QR.
+versión **para imprimir** (A4) y una **etiqueta para la mesa**.
 
 Pega esto en Claude, ChatGPT, Gemini o el agente que uses en tu ordenador:
 
@@ -15,12 +15,12 @@ Haz mi moodboard 2027 siguiendo github.com/CardanSchool/tu-moodboard
 Pruébalo antes con el de ejemplo: [cardanschool.github.io/tu-moodboard](https://cardanschool.github.io/tu-moodboard/).
 
 **In English.** Tu moodboard turns your 2027 goals, your word of the year and your own photos into phone and desktop
-wallpapers, a printable A4 and a desk label with a QR code, in a single HTML file. For now it works in Spanish.
+wallpapers, a printable A4 and a desk label, in a single HTML file. For now it works in Spanish.
 
 ## Cómo funciona
 
-Tu asistente lee este repo y sigue [`AGENTS.md`](AGENTS.md). Te pregunta, de una en una: tus metas, tu palabra del año,
-tus colores y a dónde lleva el QR de la etiqueta. Después te da `moodboard.html`. Lo abres, eliges hasta tres fotos y
+Tu asistente lee este repo y sigue [`AGENTS.md`](AGENTS.md). Te pregunta, de una en una: tus metas, tu palabra del año
+y tus colores. Después te da `moodboard.html`. Lo abres, eliges hasta tres fotos y
 descargas o imprimes cada formato.
 
 **Tus fotos no salen de tu navegador.** No se suben a ningún sitio ni se guardan en el archivo, y tu asistente no las
@@ -32,8 +32,7 @@ con doble clic, o pruébalo en [la página](https://cardanschool.github.io/tu-mo
 ## Con Platón
 
 Si usas [Platón](https://github.com/CardanSchool/platon), tu asistente puede leer tu hoja de ruta (si le dejas) y sacar
-de ahí tus metas, sin volver a preguntártelas. Y la etiqueta para la mesa puede llevar en el QR la frase de tu revisión
-del viernes: la escaneas y la tienes para copiar.
+de ahí tus metas, sin volver a preguntártelas.
 
 ## Para ir más lejos
 
@@ -49,8 +48,7 @@ Engineer Path** de Cardan School: trabaja con agentes, define productos agéntic
 **¿Qué es Tu moodboard 2027?**
 Una herramienta abierta de Cardan School para tener tus metas de 2027 a la vista. Con tu asistente de IA haces un
 solo archivo, `moodboard.html`, con tus metas, tu palabra del año y tus fotos, y de él descargas cuatro imágenes:
-fondo para el móvil, fondo para el ordenador, una versión para imprimir y una etiqueta para la mesa con un código
-QR.
+fondo para el móvil, fondo para el ordenador, una versión para imprimir y una etiqueta para la mesa.
 
 **¿Con qué asistentes funciona?**
 Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordenador. Le pegas la frase «Haz mi
@@ -60,7 +58,7 @@ guardarlo.
 
 **¿Qué me pregunta?**
 Pocas cosas, de una en una: tus metas (entre una y cinco, cortas), tu palabra del año (si no la tienes, te propone
-tres a partir de tus metas), cuatro colores y a dónde lleva el código QR de la etiqueta.
+tres a partir de tus metas) y cuatro colores.
 
 **¿Qué formatos salen?**
 Cuatro, cada uno a su tamaño: fondo para el móvil (1080 × 1920), fondo para el ordenador (1920 × 1080), A4 para
@@ -71,12 +69,6 @@ el A4 y la etiqueta también se imprimen desde ahí.
 Las eliges tú en la página, hasta tres, desde tu ordenador o tu móvil. No salen de tu navegador: no se suben a
 ningún sitio ni se guardan en el archivo, y tu asistente no las ve ni te las pide. Tampoco busca ni genera
 imágenes. Las casillas que se quedan sin foto van en tus colores.
-
-**¿Para qué sirve el código QR de la etiqueta?**
-Lleva a donde tú digas: una dirección que empiece por https:// (tu porfolio, una lista, tu web) o un texto de 213
-caracteres como mucho. Si usas Platón, puede llevar la frase de tu revisión del viernes: la escaneas y la tienes
-para copiar. Ten en cuenta que algunos lectores de QR enseñan el texto pero no dejan copiarlo con un toque.
-Escanéalo con el móvil antes de imprimir la etiqueta. El código lo genera el propio archivo, sin internet.
 
 **¿Necesito Platón?**
 No. Pero si tienes tu hoja de ruta y le dejas leerla, tus metas salen de ahí (la prioridad y las tres metas del
@@ -105,8 +97,7 @@ npm test        # sin dependencias ni red; Node 18 o superior
 
 - `AGENTS.md`: lo que hace el asistente.
 - `ejemplo/moodboard.html`: el moodboard de referencia. Los tests comprueban que cumple el contrato del archivo (nada
-  de internet, ninguna foto dentro, los cuatro tamaños, el pie) y que el generador de QR hace códigos bien formados.
-  El generador es propio y no tiene dependencias; un test vigila su huella para que no cambie sin querer.
+  de internet, ninguna foto dentro, los cuatro tamaños, el pie).
 - `src/`: la página de `docs/` (un solo HTML, sin nada externo, con el ejemplo al lado para probarlo). Las preguntas
   frecuentes de la página y de `docs/llms.txt` salen de este README. `node src/og-image.mjs` dibuja las imágenes de
   los enlaces a partir del ejemplo.

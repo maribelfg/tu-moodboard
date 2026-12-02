@@ -7,8 +7,7 @@ Esta herramienta son instrucciones (`AGENTS.md`) que sigue el asistente de cada 
 El código de `src/` solo monta la página de `docs/`, que no guarda ni envía nada. Lo que prometen, y que está escrito
 como tests:
 
-- El moodboard es un solo archivo que no carga nada de internet ni envía nada; el código QR lo genera el propio
-  archivo.
+- El moodboard es un solo archivo que no carga nada de internet ni envía nada.
 - Las fotos se leen en el navegador de la persona y no se suben, no se guardan ni van dentro del archivo.
 - Lo que escribe la persona se dibuja como texto, nunca como HTML.
 - El asistente no pide las fotos, no busca ni genera imágenes y no modifica la hoja de ruta que lee.

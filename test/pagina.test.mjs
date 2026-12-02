@@ -58,7 +58,7 @@ test('los cuatro formatos de la página son los del ejemplo', () => {
   const F = formatos(), html = buildPage();
   assert.deepEqual(F, { movil: [1080, 1920], escritorio: [1920, 1080], a4: [2480, 3508], etiqueta: [1200, 1800] });
   for (const t of ['Fondo para el móvil</strong><span>1080 × 1920 px', 'Fondo para el ordenador</strong><span>1920 × 1080 px',
-    'Para imprimir</strong><span>A4', 'Etiqueta para la mesa</strong><span>10 × 15 cm, con código QR']) assert.ok(html.includes(t), `falta «${t}»`);
+    'Para imprimir</strong><span>A4', 'Etiqueta para la mesa</strong><span>10 × 15 cm, para imprimir']) assert.ok(html.includes(t), `falta «${t}»`);
   assert.ok(rd('AGENTS.md').includes('la etiqueta sale a 10 × 15 cm'));
   assert.equal(F.etiqueta[0] / F.etiqueta[1], 10 / 15, 'la etiqueta guarda la proporción de 10 × 15');
 });

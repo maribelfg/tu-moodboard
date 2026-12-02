@@ -6,8 +6,7 @@ enviar nada sin tu OK.
 
 ## Qué se acepta
 
-- **Arreglos:** algo que no funciona o que sale mal (un formato que se descuadra, un navegador donde falla, un QR que
-  no se lee). Cuenta cómo pasó.
+- **Arreglos:** algo que no funciona o que sale mal (un formato que se descuadra, un navegador donde falla). Cuenta cómo pasó.
 - **Textos más claros:** en `AGENTS.md`, en el README o en la página.
 - **Casos que faltan:** una situación que las instrucciones no prevén y en la que el asistente se pierde.
 

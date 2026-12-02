@@ -20,7 +20,7 @@ const b64 = (buf, tipo) => `data:${tipo};base64,${Buffer.from(buf).toString('bas
 const TINTA = '#1A1714', PAPEL = '#F2EDE6', APAGADO = '#6B6560', RAYA = '#DCD4C9', ACENTO = '#C4693A';
 const gimbal = b64(rd('gimbal-fondo.svg').replace(/color="[^"]+"/, `color="${ACENTO}"`), 'image/svg+xml');
 
-// Del ejemplo, la parte que dibuja (sus datos, el QR y `dibujar`), sin la que maneja la página.
+// Del ejemplo, la parte que dibuja (sus datos y `dibujar`), sin la que maneja la página.
 const ejemplo = fs.readFileSync(path.join(here, '..', 'ejemplo', 'moodboard.html'), 'utf8').replace(/\r\n/g, '\n');
 const desde = ejemplo.indexOf('<script>') + 8, hasta = ejemplo.indexOf('function pintar()');
 if (hasta < desde) throw new Error('El ejemplo ya no tiene `function pintar()`: revisa qué parte dibuja.');

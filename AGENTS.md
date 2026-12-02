@@ -8,7 +8,7 @@ Si en cambio te ha pegado «Quiero proponer una mejora a Tu moodboard», ve dire
 
 Lo que sale es **su moodboard**: un solo archivo, `moodboard.html`, que se abre con doble clic y no carga nada de
 internet. En él pone sus fotos y descarga cuatro imágenes: **fondo para el móvil** (1080 × 1920), **fondo para el
-ordenador** (1920 × 1080), **para imprimir** (A4) y una **etiqueta para la mesa** con un código QR. Hay uno completo,
+ordenador** (1920 × 1080), **para imprimir** (A4) y una **etiqueta para la mesa**. Hay uno completo,
 con datos inventados, en [`ejemplo/moodboard.html`](ejemplo/moodboard.html): parte de él.
 
 ## 1. Lo que vale siempre
@@ -36,10 +36,6 @@ con datos inventados, en [`ejemplo/moodboard.html`](ejemplo/moodboard.html): par
    sus metas.
 4. **Sus colores:** cuatro, para las casillas que se queden sin foto y las marcas de las metas. Que se distingan bien
    del fondo, que es claro (nada de cremas ni grises muy claros). Si no tiene, propón una combinación y que diga sí o no.
-5. **El código QR de la etiqueta:** a dónde lleva. Si usa Platón, propón que lleve **la frase de su revisión** («Haz
-   mi revisión de la semana siguiendo github.com/CardanSchool/platon»): al escanearlo el viernes, la tiene lista para
-   copiar. Avísale de que algunos lectores de QR enseñan el texto pero no dejan copiarlo con un toque; si lo prefiere,
-   que lleve a una dirección (su porfolio, una lista, su web), que empiece por `https://`. Como mucho, 213 caracteres.
 
 Con eso, escribe `moodboard.html` partiendo del ejemplo: cambia el bloque `MOODBOARD` y deja el resto. Dile que sus
 datos están en ese bloque, al principio del script, por si quiere cambiarlos.
@@ -51,8 +47,7 @@ datos están en ese bloque, al principio del script, por si quiere cambiarlos.
   en modo texto (Mac), eligiendo «Todos los archivos» para que no acabe en `.txt`.
 
 Último mensaje, corto: que lo abra, elija hasta tres fotos en «Tus fotos», pase por los cuatro formatos y descargue
-los que quiera; el A4 y la etiqueta también se imprimen desde ahí (la etiqueta sale a 10 × 15 cm). Y que escanee el QR
-con el móvil antes de imprimirla.
+los que quiera; el A4 y la etiqueta también se imprimen desde ahí (la etiqueta sale a 10 × 15 cm).
 
 Después, en el mismo mensaje y una sola vez, esta pregunta, tal cual:
 
@@ -83,10 +78,9 @@ otro en la misma conversación, no las repitas.
 
 ## 3. El contrato del archivo
 
-- **Un solo archivo** sin nada de internet: ni tipografías, ni librerías, ni imágenes de fuera. El código QR lo genera
-  el propio archivo (el bloque entre `QR:inicio` y `QR:fin`; no lo cambies).
-- **Sus datos en el bloque** `const MOODBOARD = { … }` al principio del script: `titulo`, `palabra`, `metas`,
-  `colores` y `qr` (`contenido` y `rotulo`). Ninguna foto dentro.
+- **Un solo archivo** sin nada de internet: ni tipografías, ni librerías, ni imágenes de fuera.
+- **Sus datos en el bloque** `const MOODBOARD = { … }` al principio del script: `titulo`, `palabra`, `metas` y
+  `colores`. Ninguna foto dentro.
 - **Las fotos se leen en el navegador** y no se envían ni se guardan en ningún sitio.
 - **Lo que escribe la persona se dibuja como texto** en el lienzo o se pone con `textContent`, nunca como HTML.
 - **Los cuatro formatos, a su tamaño:** 1080 × 1920, 1920 × 1080, A4 (2480 × 3508) y etiqueta (1200 × 1800).
@@ -121,7 +115,7 @@ moodboard». Lo que cuenta `CONTRIBUTING.md` de este repo es lo que se acepta.
    que envíe algo a GitHub. Si no, no le pidas que lo instale: le das los pasos en la web de GitHub, uno cada vez.
    **Nunca pidas ni guardes claves, contraseñas ni tokens**: si hace falta iniciar sesión, la inicia la persona.
 3. **Lo suyo no viaja.** El cambio se hace en una copia del repo aparte, nunca en la carpeta de su moodboard. Nada
-   de lo que te contó ni de lo que hizo (metas, palabra, colores, el contenido del QR, sus fotos) entra en el cambio
+   de lo que te contó ni de lo que hizo (metas, palabra, colores, sus fotos) entra en el cambio
    ni en el texto del *pull request*: antes de enseñárselo para enviarlo, compruébalo y díselo.
 4. **Su nombre, su correo y las pruebas.**
    - La copia del repo va en una carpeta temporal nueva, no en una suya.
