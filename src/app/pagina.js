@@ -12,7 +12,7 @@ for (const b of document.querySelectorAll('[data-copiar]')) {
   });
 }
 
-// El pie: mientras dura el calendario de adviento, «Día 4 del calendario…»; después se queda el texto fijo.
+// El pie: mientras dura el calendario de adviento, «Día 8 del calendario…»; después se queda el texto fijo.
 const adviento = lineaAdviento(hoyLocal());
 if (adviento.durante) {
   const p = $('adviento'), a = p.querySelector('a');

@@ -130,5 +130,5 @@ Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la su
 - [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para
   compartir.
 - [El calendario de adviento de Cardan School](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026):
-  Tu moodboard 2027 es el día 4. Cada día, una herramienta nueva en
+  Tu moodboard 2027 es el día 8. Cada día, una herramienta nueva en
   [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=readme&utm_campaign=adviento-2026).

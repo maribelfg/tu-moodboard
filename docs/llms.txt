@@ -26,7 +26,7 @@ Este moodboard lo hace tu asistente. Que un agente trabaje en tu ordenador (que 
 - El código QR de la etiqueta lleva una dirección que empiece por `https://` o un texto de 213 caracteres como mucho. Con Platón, puede llevar la frase de la revisión del viernes.
 - Si la persona tiene su hoja de ruta de Platón y deja leerla, las metas salen de ahí y no se vuelven a preguntar. La hoja no se modifica.
 - Lo que escribe la persona se dibuja como texto, nunca como HTML. No hay nada que instalar.
-- Tu moodboard 2027 es el día 4 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- Tu moodboard 2027 es el día 8 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
 - Licencia: MIT (github.com/CardanSchool/tu-moodboard). Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
 
 ## Preguntas frecuentes
@@ -75,7 +75,7 @@ Tu moodboard 2027 is an open-source (MIT) tool by Cardan School that turns your 
 
 - [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir.
 - [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu asistente de IA. Si la persona tiene su hoja de ruta, el asistente puede leerla (con permiso) para sacar de ahí sus metas.
-- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Tu moodboard 2027 es el día 4.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Tu moodboard 2027 es el día 8.
 
 ## Quién lo hace
 

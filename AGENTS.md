@@ -72,7 +72,7 @@ Y al final de ese mensaje, dos líneas y en este orden. La primera, siempre:
 
 La segunda, según la fecha de hoy:
 
-- Hasta el 25 de diciembre de 2026: «Tu moodboard es el día 4 del calendario de adviento de Cardan School: cada día,
+- Hasta el 25 de diciembre de 2026: «Tu moodboard es el día 8 del calendario de adviento de Cardan School: cada día,
   una herramienta nueva en [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=asistente&utm_campaign=adviento-2026)».
 - Desde el 26 de diciembre de 2026: «Tu moodboard forma parte del calendario de adviento 2026 de Cardan School:
   [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento?utm_source=tu-moodboard&utm_medium=asistente&utm_campaign=adviento-2026)».
